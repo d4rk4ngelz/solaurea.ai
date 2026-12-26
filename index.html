@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kn6AqO6Mo0mp06juuEb/fgkkZNnWBad62c7zdr0pqgs=' 'sha256-pTk541mg3u1yPBVUpDB/PzQe+s0NrW1R0+Gm1bmHaAI='; frame-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kn6AqO6Mo0mp06juuEb/fgkkZNnWBad62c7zdr0pqgs=' 'sha256-Kz9GFXQqTAB59NUHYjpnhjmfSqTNh9TjCKd8mHnWbic='; frame-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solauréa · Luna, Némésis et Célestia</title>
 <meta name="description" content="Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis.">
@@ -958,6 +958,9 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
 #solaurea-page .attente h2,#solaurea-page .attente .c{margin:10px 0 -8px;font:600 clamp(18px,1.7vw,24px)/1.6 var(--orne)!important;letter-spacing:.16em;text-transform:uppercase;text-wrap:balance;background:var(--feuille);-webkit-background-clip:text;background-clip:text;color:transparent}
 #solaurea-page [data-etat="cherche"] .r,#solaurea-page [data-etat="repos"] .c,#solaurea-page [data-etat="prete"] .attente,#solaurea-page .dedans:not([data-etat="prete"]) .barre span{display:none}
 #solaurea-page .dedans:not([data-etat="prete"]) iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* La barre du haut s'arrête avant la barre de défilement, qui prend la couleur du ciel (--barre : ajouts.js). */
+#solaurea-page{scrollbar-color:#6d639c transparent}
+#solaurea-page>nav{right:var(--barre,0px)}
 </style>
 <script>
 (function(){
@@ -971,7 +974,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   // Tout ce qui s'affiche dans le cadre vient du PC. Tant qu'il ne dit pas « prête », la page de maintenance reste et redemande seule.
   function chercher(){
     if(document.hidden)return apres(chercher,3000);
-    cadre.src=PC+'/presence';apres(absent,12000)}
+    cadre.src=PC+'/app';apres(absent,12000)}
   function absent(){cadre.src='about:blank';etat('repos');apres(chercher,15000)}
   function route(){var o=location.hash==='#entrer',r=porte.querySelector('.portail').getBoundingClientRect();
     if(o){P.style.setProperty('--px',(r.left+r.width/2)+'px');P.style.setProperty('--py',(r.top+r.height/2)+'px');
@@ -990,6 +993,8 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   addEventListener('pointerdown',function(){racine.classList.remove('clavier')},true);
   addEventListener('keydown',function(e){racine.classList.add('clavier');if(e.key==='Escape'&&P.classList.contains('ouvert'))sortir()},true);
   addEventListener('hashchange',route);route();
+  function largeur(){racine.style.setProperty('--barre',racine.offsetWidth-racine.clientWidth+'px')}
+  addEventListener('resize',largeur);addEventListener('load',largeur);largeur();
 })();
 // L'icône animée comme sur lunasolari.com : pouls, anneaux, points en orbite, ondes. La même sur la porte et sur la page de maintenance ; elle ne bouge que si on la voit.
 [].forEach.call(document.querySelectorAll('#solaurea-page .portail'),function(boite){

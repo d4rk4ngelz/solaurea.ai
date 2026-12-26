@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kn6AqO6Mo0mp06juuEb/fgkkZNnWBad62c7zdr0pqgs=' 'sha256-2DcC5WDEOiS1w3Iupwt4kiax5SiH192ZWtyRGrq5Dbc='; frame-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kn6AqO6Mo0mp06juuEb/fgkkZNnWBad62c7zdr0pqgs=' 'sha256-pTk541mg3u1yPBVUpDB/PzQe+s0NrW1R0+Gm1bmHaAI='; frame-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solauréa · Luna, Némésis et Célestia</title>
 <meta name="description" content="Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis.">
@@ -477,7 +477,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
   </div>
 </section>
 
-<footer><div class="wrap"><span data-i="foo.line">Solauréa · L'univers des Frontières de l'Infini</span> · <a href="https://lunasolari.com">lunasolari.com</a></div></footer><div class="dedans" id="dedans" role="dialog" aria-modal="true" aria-label="Solauréa" data-pc="" data-etat="repos"><div class="barre"><a href="#top" data-i="porte.back">Retour à la page</a></div><div class="attente" role="status"><span class="medaillon" aria-hidden="true"><i></i></span><p data-i="porte.cherche" class="c">Ouverture de Solauréa…</p><h2 data-i="porte.maint" class="r">Solauréa est en maintenance</h2><p data-i="porte.repos" class="r">Revenez un peu plus tard.</p></div><iframe title="Solauréa" allow="microphone; autoplay; clipboard-write; publickey-credentials-get" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></div>
+<footer><div class="wrap"><span data-i="foo.line">Solauréa · L'univers des Frontières de l'Infini</span> · <a href="https://lunasolari.com">lunasolari.com</a></div></footer><div class="dedans" id="dedans" role="dialog" aria-modal="true" aria-label="Solauréa" data-pc="" data-etat="repos"><div class="barre"><a href="#top" data-i="porte.back">Retour à la page</a></div><div class="attente" role="status"><span class="portail"><canvas aria-hidden="true"></canvas><span class="coeur" aria-hidden="true"><span class="rayons"></span><span class="aura"></span><span class="anneau bleu"></span><span class="anneau or"></span><span class="sceau"></span><span class="eclat"></span><span class="allumage"></span></span></span><p data-i="porte.cherche" class="c">Ouverture de Solauréa…</p><h2 data-i="porte.maint" class="r">Solauréa est en maintenance</h2><p data-i="porte.repos" class="r">Revenez un peu plus tard.</p></div><iframe title="Solauréa" allow="microphone; autoplay; clipboard-write; publickey-credentials-get" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></div>
 </div>
 </div>
 <script>
@@ -915,8 +915,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
 </script>
 
 <style id="solCorrectif">#solaurea-page{max-width:none!important;width:auto!important;margin:0!important;padding:0!important;float:none!important}#solaurea-page h1,#solaurea-page h2{font-family:var(--serif)!important}#solaurea-page h3,#solaurea-page .brand,#solaurea-page .aname,#solaurea-page .eyebrow,#solaurea-page .kick,#solaurea-page .msg .who,#solaurea-page .levels b{font-family:var(--orne)!important}#solaurea-page .quote{font-family:var(--serif)!important}#solaurea-page .mail a,#solaurea-page .chead,#solaurea-page .role{font-family:var(--mono)!important}</style>
-<style>@property --tour{syntax:"<angle>";inherits:false;initial-value:0deg}
-#solaurea-page .porte{display:flex;justify-content:center;position:relative;z-index:4;margin:calc(-1*clamp(4px,1vw,14px)) 0 clamp(26px,3.4vw,44px)}
+<style>#solaurea-page .porte{display:flex;justify-content:center;position:relative;z-index:4;margin:calc(-1*clamp(4px,1vw,14px)) 0 clamp(26px,3.4vw,44px)}
 #solaurea-page .porte a{display:flex;flex-direction:column;align-items:center;gap:20px;text-decoration:none;border-radius:28px;padding:6px 18px 10px;-webkit-tap-highlight-color:transparent}
 /* L'icône de la porte : celle de lunasolari.com, en plus petit. Les dessins (.rayons, .aura, .anneau...) sont ceux du grand emblème. */
 #solaurea-page .portail{position:relative;display:block;width:clamp(128px,11.6vw,172px);aspect-ratio:560/734;animation:sol-flotte 6s ease-in-out infinite}
@@ -927,16 +926,12 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
 #solaurea-page .vivant .aura{animation:none;opacity:calc(.5 + .5*var(--b));transform:scale(calc(.93 + .12*var(--b) + .08*var(--e)))}
 #solaurea-page .vivant .anneau.or,#solaurea-page .vivant .anneau.bleu{animation:none}
 #solaurea-page .vivant .eclat{animation:none;opacity:calc(.45 + .55*var(--b));transform:scale(calc(.7 + .55*var(--b) + .25*var(--e))) rotate(calc(var(--b)*6deg))}
-#solaurea-page .medaillon{position:relative;width:clamp(116px,10.6vw,136px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#1b2a66 0,#0a1030 58%,#060a1f 100%);box-shadow:0 0 0 7px rgba(233,181,77,.07),0 0 46px rgba(110,170,255,.34),inset 0 0 22px rgba(127,191,255,.22);transition:box-shadow .35s,transform .35s}
-#solaurea-page .medaillon::before{content:"";position:absolute;inset:-3px;border-radius:50%;padding:2.5px;background:conic-gradient(from var(--tour),#d19b42,#fff6dc 12%,#d19b42 26%,rgba(209,155,66,.18) 52%,#d19b42 78%,#d19b42);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;animation:porte-tour 9s linear infinite}
-#solaurea-page .medaillon i{width:56%;height:66%;background:var(--a-logo) center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(127,191,255,.6))}
 #solaurea-page .porte b{font:600 clamp(14px,1.25vw,17px)/1.7 var(--orne);letter-spacing:.16em;text-transform:uppercase;background:var(--feuille);-webkit-background-clip:text;background-clip:text;color:transparent}
 #solaurea-page .porte a,#solaurea-page .dedans a{outline:none}
 #solaurea-page.clavier .porte a:focus-visible,#solaurea-page.clavier .dedans a:focus-visible{outline:2px solid var(--or-clair);outline-offset:3px}
-@keyframes porte-tour{to{--tour:360deg}}
 #solaurea-page .portail em{position:absolute;z-index:1;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;padding:8px 15px 7px 17px;border-radius:999px;border:1px solid #fff1c9;background:linear-gradient(180deg,#fff0c4 0,#f3cd78 42%,#d19b42 100%);color:#1c1406;font:700 clamp(12px,1vw,13.5px)/1 var(--orne);letter-spacing:.15em;text-transform:uppercase;box-shadow:0 3px 0 #7d5717,0 10px 22px rgba(0,0,0,.55),0 0 24px rgba(233,181,77,.35);transition:transform .15s,box-shadow .15s}
 #solaurea-page .porte a:active .portail em{transform:translate(-50%,3px);box-shadow:0 0 0 #7d5717,0 4px 10px rgba(0,0,0,.5)}
-#solaurea-page .dedans{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#0a0910;clip-path:circle(0 at var(--px,50%) var(--py,50%));visibility:hidden;transition:clip-path .75s cubic-bezier(.6,.05,.2,1),visibility 0s .75s}
+#solaurea-page .dedans{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;clip-path:circle(0 at var(--px,50%) var(--py,50%));visibility:hidden;transition:clip-path .75s cubic-bezier(.6,.05,.2,1),visibility 0s .75s}
 #solaurea-page .dedans.ouvert{clip-path:circle(150% at var(--px,50%) var(--py,50%));visibility:visible;transition-delay:0s}
 #solaurea-page .dedans iframe{flex:1;width:100%;border:0;background:#0a0910}
 #solaurea-page .barre{display:flex;align-items:center;gap:12px;min-height:46px;padding:4px 12px;background:#050816;border-bottom:1px solid var(--trait2);font:500 13px/1 var(--sans);color:var(--brume)}
@@ -946,15 +941,22 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
 /* La petite icône commence sous le grand emblème, dont la pointe s'efface. Sur un écran bas, la scène et l'emblème rapetissent ensemble pour garder « Appuyer » visible. */
 @media(min-width:561px){#solaurea-page .embleme .sceau{-webkit-mask:linear-gradient(#000 79%,transparent 92%);mask:linear-gradient(#000 79%,transparent 92%)}#solaurea-page .embleme{width:42.3%}#solaurea-page .porte{margin-top:calc(.058*min(100%,1040px) + 10px - clamp(24px,3.6vw,44px))}}
 @media(min-width:561px) and (max-height:860px){#solaurea-page .scene{width:min(100%,1040px,112vh);margin-bottom:20px}#solaurea-page .portail{width:clamp(92px,16vh,136px)}#solaurea-page .porte{margin-top:calc(.058*min(100%,1040px,112vh) - 10px);margin-bottom:22px}#solaurea-page .porte a{gap:18px}}
-@media(prefers-reduced-motion:reduce){#solaurea-page .dedans{transition:none}#solaurea-page .medaillon::before,#solaurea-page .portail,#solaurea-page .portail *{animation:none}}
+@media(prefers-reduced-motion:reduce){#solaurea-page .dedans{transition:none}#solaurea-page .portail,#solaurea-page .portail *{animation:none}}
 #solaurea-page .btn.solid{color:#1c1406!important}
 @media(max-width:480px){#solaurea-page .brand{font-size:15px;letter-spacing:.16em;gap:8px}#solaurea-page .langs button{padding:0 8px!important}}
 #solaurea-page .barre span a{font:inherit}
+/* Fenêtre ouverte : la page s'efface, le ciel étoilé reste. La maintenance garde ainsi le fond et les lettres de l'accueil. */
+#solaurea-page>.page,#solaurea-page>nav{transition:opacity .6s}
+#solaurea-page.efface{overflow-y:hidden;scrollbar-gutter:stable}
+#solaurea-page.efface>.page,#solaurea-page.efface>nav{opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+#solaurea-page .dedans[data-etat="prete"]{background:#0a0910}
+#solaurea-page .dedans:not([data-etat="prete"]) .barre{background:none;border-color:transparent}
+#solaurea-page .dedans:not([data-etat="prete"]) .barre a{font:600 13px/1 var(--orne);letter-spacing:.12em;text-transform:uppercase}
 #solaurea-page .attente{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;font:400 17px/1.5 var(--sans);color:var(--brume)}
 #solaurea-page .attente p{margin:0;max-width:30ch}
-#solaurea-page .attente h2{margin:6px 0 -6px;font:600 clamp(21px,2.6vw,30px)/1.35 var(--orne);letter-spacing:.05em;background:var(--feuille);-webkit-background-clip:text;background-clip:text;color:transparent}
+#solaurea-page .attente .portail{width:clamp(128px,22vh,190px)}
+#solaurea-page .attente h2,#solaurea-page .attente .c{margin:10px 0 -8px;font:600 clamp(18px,1.7vw,24px)/1.6 var(--orne)!important;letter-spacing:.16em;text-transform:uppercase;text-wrap:balance;background:var(--feuille);-webkit-background-clip:text;background-clip:text;color:transparent}
 #solaurea-page [data-etat="cherche"] .r,#solaurea-page [data-etat="repos"] .c,#solaurea-page [data-etat="prete"] .attente,#solaurea-page .dedans:not([data-etat="prete"]) .barre span{display:none}
-#solaurea-page [data-etat="repos"] .medaillon::before{animation:none;opacity:.45}
 #solaurea-page .dedans:not([data-etat="prete"]) iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 </style>
 <script>
@@ -975,7 +977,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
     if(o){P.style.setProperty('--px',(r.left+r.width/2)+'px');P.style.setProperty('--py',(r.top+r.height/2)+'px');
       if(PC&&!dit('prete')){etat('cherche');chercher()}}
     else if(!dit('prete')){clearTimeout(minuterie);if(PC&&vu)cadre.src='about:blank'}
-    P.classList.toggle('ouvert',o);document.documentElement.style.overflow=o?'hidden':'';
+    P.classList.toggle('ouvert',o);racine.classList.toggle('efface',o);document.documentElement.style.overflow=o?'hidden':'';
     if(o)P.querySelector('.barre a').focus({preventScroll:true});else if(vu)porte.focus({preventScroll:true});
     vu=vu||o}
   function sortir(e){if(e)e.preventDefault();history.replaceState(null,'',location.pathname+location.search);route()}
@@ -989,9 +991,9 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   addEventListener('keydown',function(e){racine.classList.add('clavier');if(e.key==='Escape'&&P.classList.contains('ouvert'))sortir()},true);
   addEventListener('hashchange',route);route();
 })();
-(function(){
-  // L'icône de la porte, animée comme sur lunasolari.com : pouls, anneaux, points en orbite, ondes. Elle ne bouge que si on la voit.
-  var boite=document.querySelector('#solaurea-page .portail'),lien=boite.parentNode,coeur=boite.querySelector('.coeur'),toile=boite.querySelector('canvas'),
+// L'icône animée comme sur lunasolari.com : pouls, anneaux, points en orbite, ondes. La même sur la porte et sur la page de maintenance ; elle ne bouge que si on la voit.
+[].forEach.call(document.querySelectorAll('#solaurea-page .portail'),function(boite){
+  var P=document.getElementById('dedans'),dedans=P.contains(boite),lien=dedans?boite:boite.parentNode,coeur=boite.querySelector('.coeur'),toile=boite.querySelector('canvas'),
     or=boite.querySelector('.anneau.or'),bleu=boite.querySelector('.anneau.bleu'),allume=boite.querySelector('.allumage'),c=toile.getContext('2d'),
     BATS=[.33,1.05,1.77],points=[],ondes=[],L=0,R=1,tour=0,force=0,cible=0,elan=0,elanC=0,entree=1,phase=0,avant=0,tx=0,ty=0,nx=0,ny=0,souris=false,vu=false,image=0,i;
   if(!c)return;
@@ -1011,6 +1013,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
     c.globalAlpha=1}
   function boucle(ms){
     image=requestAnimationFrame(boucle);
+    if(!dedans&&P.classList.contains('ouvert')){avant=0;return}   // la porte est cachée derrière la fenêtre ouverte
     var t=ms/1000,dt=avant?Math.min(.05,t-avant):0,ph=t%5.2,b=0,k,q;avant=t;
     force+=(cible-force)*Math.min(1,dt*3);elan+=(elanC-elan)*Math.min(1,dt*(elanC>elan?3.4:2.2));entree-=entree*Math.min(1,dt*1.5);
     for(k=0;k<3;k++){q=(ph-BATS[k])/.12;b=Math.max(b,Math.exp(-q*q));if(phase<BATS[k]&&ph>=BATS[k])onde(.55)}
@@ -1027,7 +1030,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   boite.classList.add('vivant');
   new IntersectionObserver(function(v){cancelAnimationFrame(image);
     if(!v[v.length-1].isIntersecting)return;
-    avant=0;image=requestAnimationFrame(boucle);
+    mesurer();avant=0;image=requestAnimationFrame(boucle);
     if(!vu){vu=true;setTimeout(function(){allume.classList.add('go');onde(1.8);onde(1.3)},650)}
   },{threshold:.15}).observe(boite);
   lien.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;souris=true;var r=boite.getBoundingClientRect();
@@ -1035,7 +1038,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   lien.addEventListener('pointerenter',function(){cible=1});lien.addEventListener('pointerleave',function(){cible=0;souris=false});
   lien.addEventListener('focus',function(){if(lien.closest('.clavier'))cible=1});lien.addEventListener('blur',function(){cible=0});
   lien.addEventListener('click',function(){elanC=1;onde(2.2);onde(1.6);setTimeout(function(){elanC=0},520)});
-})();
+});
 </script>
 
 </body>

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MDfHMKyI/RRLLO0tVWiKYZmLmPGaG/TNGQhGAKMCuG8=' 'sha256-4yRlZWmv2/RxNcZQgizAU4v1CRo7jm8XKtvvu0Th4Ew='; frame-src https://solaurea.taila57a25.ts.net:8443; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MDfHMKyI/RRLLO0tVWiKYZmLmPGaG/TNGQhGAKMCuG8=' 'sha256-1vXIsOA3j2nuCid/2RQA+n1M7nf/WBtjcO/rf8pC0UM='; frame-src https://solaurea.taila57a25.ts.net:8443; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solauréa · Luna, Némésis et Célestia</title>
 <meta name="description" content="Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis.">
@@ -976,6 +976,8 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   racine.appendChild(P); // hors des calques de la page : rien ne passe devant
   function etat(e){P.setAttribute('data-etat',e)}
   function dit(e){return P.getAttribute('data-etat')===e}
+  // iPhone, iPad et Safari raccourcissent l'adresse de départ dans un cadre : le PC (4.4) refuse alors la session. Là, Solauréa s'ouvre en pleine page.
+  var PLEINE=/AppleWebKit\/(?!537\.36)/.test(navigator.userAgent);
   function apres(f,ms){clearTimeout(minuterie);minuterie=setTimeout(f,ms)}
   // Tout ce qui s'affiche dans le cadre vient du PC. Tant qu'il ne dit pas « prête », la page de maintenance reste et redemande seule.
   // La langue choisie ici part dans la fin de l'adresse, que le PC ne reçoit jamais.
@@ -1009,9 +1011,10 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
     passage=setTimeout(function(){lueur.classList.add('monte')},430);
     setTimeout(function(){P.classList.add('net');location.hash='#entrer';
       setTimeout(function(){lueur.classList.remove('monte');P.classList.remove('net');passage=0},120)},980)});
-  addEventListener('pageshow',function(e){if(e.persisted)lueur.classList.remove('monte')});
+  addEventListener('pageshow',function(e){if(e.persisted){lueur.classList.remove('monte');route()}});
   if(PC){addEventListener('message',function(e){if(e.origin!==PC||e.source!==cadre.contentWindow||e.data!=='solaurea:prete')return;
-      clearTimeout(minuterie);etat('prete');parler();if(P.classList.contains('ouvert'))cadre.focus()});
+      clearTimeout(minuterie);if(PLEINE){if(P.classList.contains('ouvert'))location.replace(adresse());return}
+      etat('prete');parler();if(P.classList.contains('ouvert'))cadre.focus()});
     // Page chargée sans le mot « prête » : c'est une panne, inutile d'attendre douze secondes.
     cadre.addEventListener('load',function(){if(!dit('prete')&&P.classList.contains('ouvert')&&cadre.src!=='about:blank')apres(absent,3000)})}
   // Le contour du bouton choisi ne sert qu'au clavier : jamais au doigt ni à la souris.

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vh3X7BMZWngtthPILzTciPnkZyrzuYxWrPPIOL2ytPs=' 'sha256-vQA+WzqXzZn+tYKpxwNFR+4G18aNribD2T7sKdCe9pU='; frame-src https://solaurea.taila57a25.ts.net:8443; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5URoFKly56m4ploxkq34OnFmaRa/Rlp0P6lEdhJDz0E=' 'sha256-vQA+WzqXzZn+tYKpxwNFR+4G18aNribD2T7sKdCe9pU='; frame-src https://solaurea.taila57a25.ts.net:8443; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solauréa · Luna, Némésis et Célestia</title>
 <meta name="description" content="Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis.">
@@ -888,13 +888,15 @@ if(!reduce){
     var fig=tel?1.02:1.30,loin=[fixe(1.35,.5,g,0),fixe(-.45,.5,g,0),fixe(.5,-.5,g*.6,0)];
     etapes=[{s:0,v:0,p:haut},
       {s:a('#conseil'),v:.62,p:tel?loin:[fixe(1.03,.86,g*.8,.55),fixe(-.02,.20,g*.9,.6),fixe(.93,.16,g*.3,.7)]},
-      {s:a('.ent.un'),v:.46,p:[loin[0],loin[1],derriere('.ent.un .fig',fig,.40,1)]},
-      {s:a('.ent.deux'),v:.46,p:[loin[0],derriere('.ent.deux .fig',fig*.94,.40,1),fixe(-.3,-.2,g,0)]},
-      {s:a('.ent.trois'),v:.46,p:[derriere('.ent.trois .fig',fig,.40,1),fixe(1.4,.1,g,0),fixe(-.2,.2,g*.5,0)]},
-      {s:a('#echecs'),v:.60,p:tel?loin:[fixe(-.2,.9,g,0),fixe(.97,.84,g*1.25,.7),fixe(.05,.16,g*.26,.8)]},
-      {s:a('#surfaces'),v:.60,p:tel?loin:[fixe(.02,.90,g*.95,.65),fixe(1.25,.4,g,0),fixe(.955,.17,g*.36,.85)]},
-      {s:a('#feu .lead',0),v:.40,p:[fixe(tel?1.15:.93,.98,g*1.1,.9),fixe(tel?-.2:.05,.95,g*1.15,.9),fixe(.5,tel?-.1:-.06,g*.7,.9)]},
-      {s:a('.aurelys',tel?.34:.36),v:.10,e:1,p:[derriere('.aurelys',.73,.335,1),derriere('.aurelys',.66,.335,1),derriere('.aurelys',.74,.335,1)]},
+      {s:a('.ent.un .fig'),v:.46,c:.9,p:[loin[0],loin[1],derriere('.ent.un .fig',fig,.40,1)]},
+      {s:a('.ent.un .fig')+2,v:.46,p:[loin[0],fixe(1.5,.4,g,0),derriere('.ent.un .fig',fig,.40,1)]},   // cachée, la glace change de côté : elle n'arrivera pas par-dessus le texte
+      {s:a('.ent.deux .fig'),v:.46,c:.6,p:[loin[0],derriere('.ent.deux .fig',fig*.94,.40,1),fixe(-.3,-.2,g,0)]},
+      {s:a('.ent.deux .fig')+2,v:.46,p:[fixe(-.5,.4,g,0),derriere('.ent.deux .fig',fig*.94,.40,1),fixe(-.3,-.2,g,0)]},
+      {s:a('.ent.trois .fig'),v:.46,c:.6,p:[derriere('.ent.trois .fig',fig,.40,1),fixe(1.4,.1,g,0),fixe(-.2,.2,g*.5,0)]},
+      {s:a('#echecs'),v:.60,c:.9,p:tel?loin:[fixe(-.2,.9,g,0),fixe(.97,.84,g*1.25,.7),fixe(.05,.16,g*.26,.8)]},
+      {s:a('#surfaces'),v:.60,c:.9,p:tel?loin:[fixe(.02,.90,g*.95,.65),fixe(1.25,.4,g,0),fixe(.955,.17,g*.36,.85)]},
+      {s:a('#feu .lead',0),v:.40,c:.9,p:[fixe(tel?1.15:.93,.98,g*1.1,.9),fixe(tel?-.2:.05,.95,g*1.15,.9),fixe(tel?.9:.82,tel?.13:.17,g*(tel?.34:.45),.95)]},
+      {s:a('.aurelys',tel?.34:.36),v:.10,e:1,c:.32,p:[derriere('.aurelys',.73,.335,1),derriere('.aurelys',.66,.335,1),derriere('.aurelys',.74,.335,1)]},
       {s:a('.aname',.5),v:.22,e:1,p:[derriere('.aurelys',.73,.335,1),derriere('.aurelys',.66,.335,1),derriere('.aurelys',.74,.335,1)]},
       {s:Math.max(1,SCR.scrollHeight-H),v:.12,p:tel?[fixe(1.02,.30,g*.62,.95),fixe(-.04,.62,g*.74,.95),fixe(.80,.13,g*.22,1)]:[fixe(.90,.40,g*.86,1),fixe(.10,.56,g*1.05,1),fixe(.70,.17,g*.26,1)]}];
     etapes.sort(function(x,y){return x.s-y.s});
@@ -904,7 +906,7 @@ if(!reduce){
     if(!n)return;
     while(i<n-2&&s>=etapes[i+1].s)i++;
     a=etapes[i];b=etapes[Math.min(i+1,n-1)];t=doux(.08,.92,(s-a.s)/Math.max(1,b.s-a.s));if(reduce)t=t<.5?0:1;
-    for(k=0;k<3;k++){var pa=a.p[k](),pb=b.p[k]();for(j=0;j<4;j++)q.push(pa[j]+(pb[j]-pa[j])*t)}
+    for(k=0;k<3;k++){var pa=a.p[k](),pb=b.p[k]();for(j=0;j<4;j++)q.push((pa[j]+(pb[j]-pa[j])*t)*(j===3?1-(b.c||0)*4*t*(1-t):1))}   // en route, un astre s'efface ; il se rallume à sa place
     q.push(a.v+(b.v-a.v)*t,(a.e||0)+((b.e||0)-(a.e||0))*t,s);cible=q;
     if(tout||!etat||reduce)etat=q.slice();
     if(!image)image=requestAnimationFrame(poser)}
@@ -1019,8 +1021,14 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
 #solaurea-page>nav{right:var(--barre,0px)}
 </style>
 <style>/* ===== Page v2 : la Voie lactée, les trois astres, et des tailles équilibrées ===== */
-#solaurea-page{background:#050816}
-#solaurea-page .cosmos{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+#solaurea-page{background:#050816;overflow-y:scroll;scrollbar-color:auto}
+/* La barre de défilement : toujours là, à droite, jamais recouverte par le ciel. */
+#solaurea-page::-webkit-scrollbar{width:15px}
+#solaurea-page::-webkit-scrollbar-track{background:#070b1f;border-left:1px solid rgba(255,228,163,.16)}
+#solaurea-page::-webkit-scrollbar-thumb{min-height:70px;border-radius:99px;border:3px solid transparent;background:linear-gradient(180deg,#fbe0a0,#dcaa50 55%,#a98be8) padding-box}
+#solaurea-page::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#fff3cf,#f3cd78 55%,#c3a8ff) padding-box}
+@supports not selector(::-webkit-scrollbar){#solaurea-page{scrollbar-color:#dcaa50 #070b1f}}
+#solaurea-page .cosmos{position:fixed;inset:0 var(--barre,0px) 0 0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
 #solaurea-page .cosmos>*{position:absolute}
 #solaurea-page .voie{left:-7%;top:-3%;width:114%;height:134%;background:url("images/546a1dcf9eda.webp") 50% 42%/cover no-repeat;will-change:transform;animation:v2-voyage 70s ease-in-out infinite alternate}
 @media(max-aspect-ratio:1/1){#solaurea-page .voie{background-image:url("images/8789f3fb59b2.webp")}}
@@ -1029,8 +1037,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
 #solaurea-page .plan canvas{position:absolute;inset:0;width:100%;height:100%}
 #solaurea-page .plan i{position:absolute;width:var(--t);height:var(--t);margin:calc(var(--t)/-2) 0 0 calc(var(--t)/-2);opacity:.2;animation:v2-etoile var(--d) ease-in-out var(--r) infinite;
   background:radial-gradient(circle,rgba(var(--k),1) 0,rgba(var(--k),.6) 4%,rgba(var(--k),.16) 12%,transparent 30%),
-    linear-gradient(90deg,transparent 14%,rgba(var(--k),.8) 50%,transparent 86%) center/100% 1px no-repeat,
-    linear-gradient(0deg,transparent 14%,rgba(var(--k),.8) 50%,transparent 86%) center/1px 100% no-repeat}
+    radial-gradient(ellipse 46% 4.5% at 50% 50%,rgba(var(--k),.95),rgba(var(--k),.35) 45%,transparent),radial-gradient(ellipse 4.5% 46% at 50% 50%,rgba(var(--k),.95),rgba(var(--k),.35) 45%,transparent)}
 @keyframes v2-etoile{0%,100%{opacity:.18;scale:.66}50%{opacity:1;scale:1}}
 #solaurea-page .filante{width:clamp(120px,15vw,230px);height:2px;margin-left:-100px;border-radius:2px;opacity:0;rotate:var(--g,24deg);background:linear-gradient(90deg,transparent,rgba(150,200,255,.55) 62%,#fff);filter:drop-shadow(0 0 5px rgba(160,205,255,.9))}
 #solaurea-page .filante.va{animation:v2-file 1.25s cubic-bezier(.35,.1,.55,1)}
@@ -1124,7 +1131,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
 #solaurea-page .seuil .portail{width:clamp(170px,17vw,236px)}
 #solaurea-page footer{font-size:13.5px;letter-spacing:.05em;text-transform:none;line-height:2;color:#98a5c0;background:linear-gradient(180deg,transparent,rgba(5,8,22,.75));padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}
 #solaurea-page footer a{color:#d3dbea}
-#solaurea-page .retour{position:fixed;right:clamp(14px,2vw,28px);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--trait2);background:rgba(6,10,24,.82);color:var(--or-clair);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:.3s}
+#solaurea-page .retour{position:fixed;right:calc(clamp(14px,2vw,28px) + var(--barre,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--trait2);background:rgba(6,10,24,.82);color:var(--or-clair);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:.3s}
 #solaurea-page .retour.vu{opacity:1;visibility:visible;transform:none}
 #solaurea-page .retour:hover{border-color:var(--or);background:rgba(233,181,77,.14)}
 #solaurea-page.efface>.retour{opacity:0;visibility:hidden}

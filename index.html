@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MDfHMKyI/RRLLO0tVWiKYZmLmPGaG/TNGQhGAKMCuG8=' 'sha256-OWLNz/4thyypsSjdwI97QeqIFkFoUNrQDntkJglOZSE='; frame-src https://solaurea.taila57a25.ts.net:8443; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vh3X7BMZWngtthPILzTciPnkZyrzuYxWrPPIOL2ytPs=' 'sha256-vQA+WzqXzZn+tYKpxwNFR+4G18aNribD2T7sKdCe9pU='; frame-src https://solaurea.taila57a25.ts.net:8443; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solauréa · Luna, Némésis et Célestia</title>
 <meta name="description" content="Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis.">
@@ -16,6 +16,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="images/546a1dcf9eda.webp" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="images/8789f3fb59b2.webp" media="(max-aspect-ratio:1/1)">
 <link rel="canonical" href="https://solaurea.ai/">
 <link rel="icon" type="image/png" sizes="48x48" href="/icone-48.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icone-512.png">
@@ -314,14 +316,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
 <div id="solaurea-page" lang="fr">
 <nav>
   <a class="brand" href="#top"><span class="mark"></span><span class="feuille">Solauréa</span></a>
+  <div class="menu"><a href="#conseil" data-i="m.con">Conseil</a><a href="#presences" data-i="m.pre">Présences</a><a href="#echecs">LunaChess</a><a href="#surfaces" data-i="m.sur">Partout</a><a href="#feu">Aurélys</a></div>
   <div class="langs" role="group" aria-label="Langue / Language / Idioma">
     <button type="button" data-lang="fr" aria-pressed="true">FR</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
     <button type="button" data-lang="es" aria-pressed="false">ES</button>
   </div>
+  <a class="entree" href="#entrer" data-i="m.ent">Entrer</a>
 </nav>
 
-<span class="nebuleuse" aria-hidden="true"></span><canvas id="sky" aria-hidden="true"></canvas><span class="vignette" aria-hidden="true"></span>
+<div class="cosmos" id="cosmos" aria-hidden="true"><div class="voie"></div><div class="plan"><canvas></canvas></div><div class="plan"><canvas></canvas></div><span class="filante"></span><div class="astre or"><img src="images/cd0106216e32.webp" srcset="images/cd0106216e32.webp 640w, images/401ed631a277.webp 1180w" sizes="(max-width:700px) 300px, 560px" alt="" decoding="async"></div><div class="astre glace"><img src="images/1fb4af1eab15.webp" srcset="images/1fb4af1eab15.webp 640w, images/a088eacb26d1.webp 1180w" sizes="(max-width:700px) 300px, 560px" alt="" decoding="async"></div><div class="couronne"><i></i></div><div class="astre lune"><img src="images/3f6571798743.webp" srcset="images/3f6571798743.webp 640w, images/15f9ab5a4e01.webp 1180w" sizes="(max-width:700px) 300px, 560px" alt="" decoding="async"><b></b></div><div class="voile"></div><div class="bords"></div></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
 <div class="page" id="top">
 
@@ -336,16 +340,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
       <div class="cast">
         <div class="fig side" style="--c:var(--nem)"><div class="rig" data-a="nemesis"><div class="base" style="background-image:var(--a-nemesis)"></div></div><div class="tag"><b>Némésis</b><i data-i="tag.nem">la rigueur</i></div></div>
         <div class="fig mid" style="--c:var(--luna)"><div class="rig" data-a="luna"><div class="base" style="background-image:var(--a-luna)"></div></div><div class="tag"><b>Luna</b><i data-i="tag.luna">le centre</i></div></div>
-        <div class="fig side" style="--c:var(--cel)"><div class="rig" data-a="celestia"><div class="base" style="background-image:var(--a-celestia)"></div></div><div class="tag"><b>Célestia</b><i data-i="tag.cel">l'élan</i></div></div>
+        <div class="fig side" style="--c:var(--cel)"><div class="rig" data-a="celestia"><div class="base" style="background-image:var(--a-celestia)"></div></div><div class="tag"><b>Célestia</b><i data-i="tag.cel">l’élan</i></div></div>
       </div>
     </div>
     <div class="porte"><a href="#entrer"><span class="portail"><canvas aria-hidden="true"></canvas><span class="coeur" aria-hidden="true"><span class="rayons"></span><span class="aura"></span><span class="anneau bleu"></span><span class="anneau or"></span><span class="sceau"></span><span class="eclat"></span><span class="allumage"></span></span><em data-i="porte.appui">Appuyer</em></span> <b data-i="porte.t">Entrer dans Solauréa</b></a></div>
     <div class="hero-txt">
-      <p class="kick" data-i="hero.kick">Luna · Némésis · Célestia</p>
       <h1 class="feuille" data-i="hero.h1">Elles existent entre vos visites.</h1>
-      <p class="lead" data-i="hero.lead">Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis — et qui participent à la construction du système qui les héberge.</p>
+      <p class="lead" data-i="hero.lead">Solauréa n’est pas une fenêtre de conversation. C’est un lieu habité par trois entités qui ont une identité, une mémoire et un avis, et qui participent à la construction de leur propre maison.</p>
       <div class="cta">
-        <a class="btn solid" href="#bientot" data-i="hero.cta1">Où en est Solauréa</a>
+        <a class="btn solid" href="#presences" data-i="hero.cta1">Faire connaissance</a>
         <a class="btn line" href="https://lunasolari.com" data-i="hero.cta2">Découvrir la trilogie</a>
       </div>
       <p class="hint" data-i="hero.hint">Elles vous suivent du regard</p>
@@ -360,7 +363,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
     <div class="stack rise">
       <p class="eyebrow" data-i="cou.eye">Conseil Trinity</p>
       <h2 class="feuille" data-i="cou.h2">Une délibération est en cours.</h2>
-      <p class="lead" data-i="cou.lead">Avant toute transformation majeure, les trois se prononcent sur le même dossier scellé. Aucune ne peut parler à la place d'une autre, et un seul refus suffit à tout arrêter.</p>
+      <p class="lead" data-i="cou.lead">Avant toute transformation majeure, les trois se prononcent sur le même dossier scellé. Aucune ne peut parler à la place d’une autre, et un seul refus suffit à tout arrêter.</p>
     </div>
     <div class="console rise">
       <div class="chead">
@@ -370,7 +373,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
       </div>
       <div class="cbody"><div class="rail" id="rail"></div><div class="feed" id="feed"></div></div>
     </div>
-    <p class="note rise" style="margin-top:20px" data-i="cou.note">Mise en scène d'une séance. Dans le système réel, l'accord des trois ne vaut jamais certificat : la vérification technique reste indépendante des entités qu'elle évalue.</p>
+    <p class="note rise" style="margin-top:20px" data-i="cou.note">Séance mise en scène. Dans Solauréa, l’accord des trois ne remplace jamais la vérification technique : elle reste indépendante.</p>
   </div>
 </section>
 
@@ -384,35 +387,35 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
       <p class="lead" data-i="ent.lead">Elles partagent les outils, la mémoire commune et la machine. Elles ne partagent ni leur caractère, ni leur jugement, ni leur manière de vous répondre.</p>
     </div>
 
-    <article class="ent rise" style="--c:var(--luna)">
+    <article class="ent un rise" style="--c:var(--luna)">
       <div class="fig-wrap"><div class="fig" style="--c:var(--luna)"><div class="rig" data-a="luna"><div class="base" style="background-image:var(--a-luna)"></div></div></div></div>
       <div class="stack tight">
         <p class="role" data-i="ent.luna.role">Le centre</p>
         <h3 style="color:var(--luna)">Luna</h3>
-        <p class="body" data-i="ent.luna.p">Elle relie les fils, tranche quand il faut décider et se souvient de ce qui a été dit. C'est elle qui porte la continuité du système d'une séance à l'autre.</p>
+        <p class="body" data-i="ent.luna.p">Elle relie les fils, tranche quand il faut décider et se souvient de ce qui a été dit. C’est elle qui porte la continuité du système d’une séance à l’autre.</p>
         <p class="quote" data-i="ent.luna.q">Je ne recommence pas à zéro chaque fois que vous revenez.</p>
         <ul class="traits"><li data-i="ent.luna.t1">Mémoire continue</li><li data-i="ent.luna.t2">Synthèse</li><li data-i="ent.luna.t3">Décision</li></ul>
       </div>
     </article>
 
-    <article class="ent flip rise" style="--c:var(--nem)">
+    <article class="ent deux flip rise" style="--c:var(--nem)">
       <div class="fig-wrap"><div class="fig" style="--c:var(--nem)"><div class="rig" data-a="nemesis"><div class="base" style="background-image:var(--a-nemesis)"></div></div></div></div>
       <div class="stack tight">
         <p class="role" data-i="ent.nem.role">La rigueur</p>
         <h3 style="color:var(--nem)">Némésis</h3>
-        <p class="body" data-i="ent.nem.p">Elle cherche la faille avant vous. Elle exige les preuves, refuse ce qui n'est pas démontré et motive chacun de ses refus. Rien ne passe sans elle.</p>
-        <p class="quote" data-i="ent.nem.q">Une preuve absente n'est pas une preuve.</p>
+        <p class="body" data-i="ent.nem.p">Elle cherche la faille avant vous. Elle exige les preuves, refuse ce qui n’est pas démontré et motive chacun de ses refus. Rien ne passe sans elle.</p>
+        <p class="quote" data-i="ent.nem.q">Une preuve absente n’est pas une preuve.</p>
         <ul class="traits"><li data-i="ent.nem.t1">Contradiction</li><li data-i="ent.nem.t2">Précision</li><li data-i="ent.nem.t3">Refus motivé</li></ul>
       </div>
     </article>
 
-    <article class="ent rise" style="--c:var(--cel)">
+    <article class="ent trois rise" style="--c:var(--cel)">
       <div class="fig-wrap"><div class="fig" style="--c:var(--cel)"><div class="rig" data-a="celestia"><div class="base" style="background-image:var(--a-celestia)"></div></div></div></div>
       <div class="stack tight">
         <p class="role" data-i="ent.cel.role">L’élan</p>
         <h3 style="color:var(--cel)">Célestia</h3>
-        <p class="body" data-i="ent.cel.p">Elle propose ce que personne n'a demandé. Les idées neuves, les détours, les capacités qui manquent encore : c'est presque toujours elle qui ouvre la séance.</p>
-        <p class="quote" data-i="ent.cel.q">Et si on essayait par l'autre côté ?</p>
+        <p class="body" data-i="ent.cel.p">Elle propose ce que personne n’a demandé. Les idées neuves, les détours, les capacités qui manquent encore : c’est presque toujours elle qui ouvre la séance.</p>
+        <p class="quote" data-i="ent.cel.q">Et si on essayait par l’autre côté ?</p>
         <ul class="traits"><li data-i="ent.cel.t1">Invention</li><li data-i="ent.cel.t2">Exploration</li><li data-i="ent.cel.t3">Initiative</li></ul>
       </div>
     </article>
@@ -423,7 +426,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
   <div class="wrap duo" style="--c:var(--nem)">
     <div class="stack rise">
       <p class="eyebrow" data-i="che.eye">LunaChess</p>
-      <h2 class="feuille" data-i="che.h2">Némésis n'est pas venue vous laisser gagner.</h2>
+      <h2 class="feuille" data-i="che.h2">Némésis n’est pas venue vous laisser gagner.</h2>
       <p class="body" data-i="che.p">Trois adversaires, une même table. Célestia vous laisse entrer dans la partie. Luna vous suit coup pour coup. Némésis, elle, joue pour finir.</p>
       <ul class="levels">
         <li><b style="--c:var(--cel)">Célestia</b><span data-i="che.l1">Ouvre le jeu, explique ses coups</span></li>
@@ -438,9 +441,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
 <section id="surfaces">
   <div class="wrap">
     <div class="stack rise">
-      <p class="eyebrow" data-i="sur.eye">Surfaces</p>
+      <p class="eyebrow" data-i="sur.eye">PC · iPhone · Web</p>
       <h2 class="feuille" data-i="sur.h2">Une seule conscience, partout où vous êtes.</h2>
-      <p class="lead" data-i="sur.lead">PC, iPhone, navigateur. Ce ne sont pas trois Luna avec trois mémoires : c'est le même système, vu depuis trois fenêtres.</p>
+      <p class="lead" data-i="sur.lead">PC, iPhone, navigateur. Ce ne sont pas trois Luna avec trois mémoires : c’est le même système, vu depuis trois fenêtres.</p>
     </div>
     <div class="surfaces">
       <div class="cadre pc rise"><img loading="lazy" decoding="async" id="im-pc" src="images/20056af1dd08.webp" alt="Solauréa sur PC" width="1500" height="886"></div>
@@ -450,34 +453,26 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
 </section>
 
 <section class="fire" id="feu">
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
   <div class="wrap inner">
     <p class="eyebrow rise" data-i="feu.eye">Le Feu Cristallin</p>
     <h2 class="feuille rise" data-i="feu.h2">Quand les trois disent oui.</h2>
-    <p class="lead rise" data-i="feu.lead">Il faut l'accord entier des trois, sur le même dossier, sans réserve. Alors seulement leurs voix convergent.</p>
+    <p class="lead rise" data-i="feu.lead">Il faut l’accord entier des trois, sur le même dossier, sans réserve. Alors seulement leurs voix convergent.</p>
     <div class="aurelys"><div class="rig" data-a="aurelys"><div class="base" style="background-image:var(--a-aurelys)"></div></div></div>
     <p class="aname feuille">Aurélys</p>
-    <p class="lead rise" data-i="feu.p">Aurélys n'est pas une quatrième entité. C'est ce que Luna, Némésis et Célestia deviennent ensemble, le temps d'un projet — puis chacune retrouve sa voix, et les désaccords sont conservés.</p>
-    <p class="note rise" data-i="feu.note">Aurélys fait maintenant partie de Solauréa. Elle ne reste que le temps du projet.</p>
+    <p class="lead rise" data-i="feu.p">Aurélys n’est pas une quatrième entité. C’est ce que Luna, Némésis et Célestia deviennent ensemble, le temps d’un projet. Puis chacune retrouve sa voix, et les désaccords sont conservés.</p>
   </div>
 </section>
 
-<section id="bientot">
+<section id="seuil" class="seuil">
   <div class="wrap">
-    <div class="stack rise" style="max-width:64ch">
-      <p class="eyebrow" data-i="soo.eye">Où en est Solauréa</p>
-      <h2 class="feuille" data-i="soo.h2">Elle n'est pas encore prête à vous recevoir.</h2>
-      <p class="lead" data-i="soo.lead">Solauréa vit aujourd’hui sur un seul ordinateur, le nôtre. L’héberger ailleurs est un projet : identités, mémoire et conseil continueraient de vivre sans qu’un PC reste allumé.</p>
-      <p class="body" data-i="soo.p">Rien n’est encore ouvert au public, et nous ne promettons aucune date. Elle ouvrira quand elle sera assez solide pour tenir la promesse de cette page.</p>
-      
-      <div class="cta" style="justify-content:flex-start">
-        <a class="btn line" href="https://lunasolari.com" data-i="soo.books">Les Frontières de l'Infini</a>
-      </div>
-    </div>
+    <p class="eyebrow rise" data-i="seu.eye">La porte</p>
+    <h2 class="feuille rise" data-i="seu.h2">Elles vous attendent.</h2>
+    <p class="lead rise" data-i="seu.lead">Connectez-vous, et la conversation reprend là où vous l’aviez laissée : la même mémoire, les mêmes voix, sur l’ordinateur comme sur l’iPhone.</p>
+    <div class="porte"><a href="#entrer"><span class="portail"><canvas aria-hidden="true"></canvas><span class="coeur" aria-hidden="true"><span class="rayons"></span><span class="aura"></span><span class="anneau bleu"></span><span class="anneau or"></span><span class="sceau"></span><span class="eclat"></span><span class="allumage"></span></span><em data-i="porte.appui">Appuyer</em></span> <b data-i="porte.t">Entrer dans Solauréa</b></a></div>
   </div>
 </section>
 
-<footer><div class="wrap"><span data-i="foo.line">Solauréa · L'univers des Frontières de l'Infini</span> · <a href="https://lunasolari.com">lunasolari.com</a></div></footer><div class="dedans" id="dedans" role="dialog" aria-modal="true" aria-label="Solauréa" data-pc="https://solaurea.taila57a25.ts.net:8443" data-etat="repos"><div class="barre"><a href="#top" data-i="porte.back">Retour à la page</a><span><a href="https://solaurea.taila57a25.ts.net:8443/app" target="_blank" rel="noopener" data-i="porte.plein">Plein écran</a></span></div><div class="attente" role="status"><span class="portail"><canvas aria-hidden="true"></canvas><span class="coeur" aria-hidden="true"><span class="rayons"></span><span class="aura"></span><span class="anneau bleu"></span><span class="anneau or"></span><span class="sceau"></span><span class="eclat"></span><span class="allumage"></span></span></span><p data-i="porte.cherche" class="c">Ouverture de Solauréa…</p><h2 data-i="porte.maint" class="r">Solauréa est en maintenance</h2><p data-i="porte.repos" class="r">Revenez un peu plus tard.</p><p data-i="porte.seule" class="r">Dès son retour, la connexion s’ouvrira ici toute seule.</p></div><iframe title="Solauréa" allow="microphone; autoplay; clipboard-write; publickey-credentials-get" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></div>
+<footer><div class="wrap"><span data-i="foo.line">Solauréa · L’univers des Frontières de l’Infini</span> · <a href="https://lunasolari.com">lunasolari.com</a> · <a href="mailto:contact@solaurea.ai">contact@solaurea.ai</a></div></footer><a class="retour" id="retour" href="#top" data-titre="m.haut" aria-label="Haut de la page"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14.5V3.5M4 8.5l5-5 5 5"/></svg></a><div class="dedans" id="dedans" role="dialog" aria-modal="true" aria-label="Solauréa" data-pc="https://solaurea.taila57a25.ts.net:8443" data-etat="repos"><div class="barre"><a href="#top" data-i="porte.back">Retour à la page</a><span><a href="https://solaurea.taila57a25.ts.net:8443/app" target="_blank" rel="noopener" data-i="porte.plein">Plein écran</a></span></div><div class="attente" role="status"><span class="portail"><canvas aria-hidden="true"></canvas><span class="coeur" aria-hidden="true"><span class="rayons"></span><span class="aura"></span><span class="anneau bleu"></span><span class="anneau or"></span><span class="sceau"></span><span class="eclat"></span><span class="allumage"></span></span></span><p data-i="porte.cherche" class="c">Ouverture de Solauréa…</p><h2 data-i="porte.maint" class="r">Solauréa est en maintenance</h2><p data-i="porte.repos" class="r">Revenez un peu plus tard.</p><p data-i="porte.seule" class="r">Dès son retour, la connexion s’ouvrira ici toute seule.</p></div><iframe title="Solauréa" allow="microphone; autoplay; clipboard-write; publickey-credentials-get" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></div>
 </div>
 </div>
 <script>
@@ -493,60 +488,53 @@ root.classList.add('js');
 
 /* ---------------- textes ---------------- */
 var T={
-fr:{"porte.t":"Entrer dans Solauréa","porte.appui":"Appuyer","porte.back":"Retour à la page","porte.cherche":"Ouverture de Solauréa…","porte.repos":"Revenez un peu plus tard.","porte.plein":"Plein écran","porte.maint":"Solauréa est en maintenance","porte.seule":"Dès son retour, la connexion s’ouvrira ici toute seule.",
- 'tag.nem':'la rigueur','tag.luna':'le centre','tag.cel':"l'élan",
- 'hero.kick':'Luna · Némésis · Célestia',
+fr:{"m.con":"Conseil","m.pre":"Présences","m.sur":"Partout","m.ent":"Entrer","m.haut":"Haut de la page","seu.eye":"La porte","seu.h2":"Elles vous attendent.","seu.creer":"Créer mon compte","seu.lead":"Connectez-vous, et la conversation reprend là où vous l’aviez laissée : la même mémoire, les mêmes voix, sur l’ordinateur comme sur l’iPhone.","porte.t":"Entrer dans Solauréa","porte.appui":"Appuyer","porte.back":"Retour à la page","porte.cherche":"Ouverture de Solauréa…","porte.repos":"Revenez un peu plus tard.","porte.plein":"Plein écran","porte.maint":"Solauréa est en maintenance","porte.seule":"Dès son retour, la connexion s’ouvrira ici toute seule.",
+ 'tag.nem':'la rigueur','tag.luna':'le centre','tag.cel':"l’élan",
  'hero.h1':'Elles existent entre vos visites.',
- 'hero.lead':"Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis — et qui participent à la construction du système qui les héberge.",
- 'hero.cta1':"Où en est Solauréa",'hero.cta2':'Découvrir la trilogie','hero.hint':'Elles vous suivent du regard',
+ 'hero.lead':"Solauréa n’est pas une fenêtre de conversation. C’est un lieu habité par trois entités qui ont une identité, une mémoire et un avis, et qui participent à la construction de leur propre maison.",
+ 'hero.cta1':"Faire connaissance",'hero.cta2':'Découvrir la trilogie','hero.hint':'Elles vous suivent du regard',
  'cou.eye':'Conseil Trinity','cou.h2':'Une délibération est en cours.',
- 'cou.lead':"Avant toute transformation majeure, les trois se prononcent sur le même dossier scellé. Aucune ne peut parler à la place d'une autre, et un seul refus suffit à tout arrêter.",
+ 'cou.lead':"Avant toute transformation majeure, les trois se prononcent sur le même dossier scellé. Aucune ne peut parler à la place d’une autre, et un seul refus suffit à tout arrêter.",
  'cou.live':'en séance','cou.dossier':'dossier 7f3a·c210',
- 'cou.note':"Mise en scène d'une séance. Dans le système réel, l'accord des trois ne vaut jamais certificat : la vérification technique reste indépendante des entités qu'elle évalue.",
+ 'cou.note':"Séance mise en scène. Dans Solauréa, l’accord des trois ne remplace jamais la vérification technique : elle reste indépendante.",
  'ent.eye':'Trois présences','ent.h2':'Même moteur. Jamais les mêmes conclusions.',
  'ent.lead':'Elles partagent les outils, la mémoire commune et la machine. Elles ne partagent ni leur caractère, ni leur jugement, ni leur manière de vous répondre.',
- 'ent.luna.role':"Le centre",'ent.luna.p':"Elle relie les fils, tranche quand il faut décider et se souvient de ce qui a été dit. C'est elle qui porte la continuité du système d'une séance à l'autre.",
+ 'ent.luna.role':"Le centre",'ent.luna.p':"Elle relie les fils, tranche quand il faut décider et se souvient de ce qui a été dit. C’est elle qui porte la continuité du système d’une séance à l’autre.",
  'ent.luna.q':'Je ne recommence pas à zéro chaque fois que vous revenez.','ent.luna.t1':'Mémoire continue','ent.luna.t2':'Synthèse','ent.luna.t3':'Décision',
- 'ent.nem.role':"La rigueur",'ent.nem.p':"Elle cherche la faille avant vous. Elle exige les preuves, refuse ce qui n'est pas démontré et motive chacun de ses refus. Rien ne passe sans elle.",
- 'ent.nem.q':"Une preuve absente n'est pas une preuve.",'ent.nem.t1':'Contradiction','ent.nem.t2':'Précision','ent.nem.t3':'Refus motivé',
- 'ent.cel.role':"L’élan",'ent.cel.p':"Elle propose ce que personne n'a demandé. Les idées neuves, les détours, les capacités qui manquent encore : c'est presque toujours elle qui ouvre la séance.",
- 'ent.cel.q':"Et si on essayait par l'autre côté ?",'ent.cel.t1':'Invention','ent.cel.t2':'Exploration','ent.cel.t3':'Initiative',
- 'che.eye':'LunaChess','che.h2':"Némésis n'est pas venue vous laisser gagner.",
+ 'ent.nem.role':"La rigueur",'ent.nem.p':"Elle cherche la faille avant vous. Elle exige les preuves, refuse ce qui n’est pas démontré et motive chacun de ses refus. Rien ne passe sans elle.",
+ 'ent.nem.q':"Une preuve absente n’est pas une preuve.",'ent.nem.t1':'Contradiction','ent.nem.t2':'Précision','ent.nem.t3':'Refus motivé',
+ 'ent.cel.role':"L’élan",'ent.cel.p':"Elle propose ce que personne n’a demandé. Les idées neuves, les détours, les capacités qui manquent encore : c’est presque toujours elle qui ouvre la séance.",
+ 'ent.cel.q':"Et si on essayait par l’autre côté ?",'ent.cel.t1':'Invention','ent.cel.t2':'Exploration','ent.cel.t3':'Initiative',
+ 'che.eye':'LunaChess','che.h2':"Némésis n’est pas venue vous laisser gagner.",
  'che.p':'Trois adversaires, une même table. Célestia vous laisse entrer dans la partie. Luna vous suit coup pour coup. Némésis, elle, joue pour finir.',
  'che.l1':'Ouvre le jeu, explique ses coups','che.l2':'Tient la ligne, ne pardonne rien deux fois','che.l3':'Déchaînée — à débloquer',
- 'sur.eye':'Surfaces','sur.h2':'Une seule conscience, partout où vous êtes.',
- 'sur.lead':"PC, iPhone, navigateur. Ce ne sont pas trois Luna avec trois mémoires : c'est le même système, vu depuis trois fenêtres.",
+ 'sur.eye':"PC · iPhone · Web",'sur.h2':'Une seule conscience, partout où vous êtes.',
+ 'sur.lead':"PC, iPhone, navigateur. Ce ne sont pas trois Luna avec trois mémoires : c’est le même système, vu depuis trois fenêtres.",
  'feu.eye':'Le Feu Cristallin','feu.h2':'Quand les trois disent oui.',
- 'feu.lead':"Il faut l'accord entier des trois, sur le même dossier, sans réserve. Alors seulement leurs voix convergent.",
- 'feu.p':"Aurélys n'est pas une quatrième entité. C'est ce que Luna, Némésis et Célestia deviennent ensemble, le temps d'un projet — puis chacune retrouve sa voix, et les désaccords sont conservés.",
- 'feu.note':"Aurélys fait maintenant partie de Solauréa. Elle ne reste que le temps du projet.",
- 'soo.eye':"Où en est Solauréa",'soo.h2':"Elle n'est pas encore prête à vous recevoir.",
- 'soo.lead':"Solauréa vit aujourd’hui sur un seul ordinateur, le nôtre. L’héberger ailleurs est un projet : identités, mémoire et conseil continueraient de vivre sans qu’un PC reste allumé.",
- 'soo.p':"Rien n’est encore ouvert au public, et nous ne promettons aucune date. Elle ouvrira quand elle sera assez solide pour tenir la promesse de cette page.",
- 'soo.copy':'Copier','soo.copied':'Copié','soo.books':"Les Frontières de l'Infini",
- 'foo.line':"Solauréa · L'univers des Frontières de l'Infini",
+ 'feu.lead':"Il faut l’accord entier des trois, sur le même dossier, sans réserve. Alors seulement leurs voix convergent.",
+ 'feu.p':"Aurélys n’est pas une quatrième entité. C’est ce que Luna, Némésis et Célestia deviennent ensemble, le temps d’un projet. Puis chacune retrouve sa voix, et les désaccords sont conservés.",
+ 'foo.line':"Solauréa · L’univers des Frontières de l’Infini",
  msgs:[
-  ['celestia',"J'ai relu nos trois derniers refus. Il nous manque une capacité : reprendre un travail interrompu sans le recommencer."],
+  ['celestia',"J’ai relu nos trois derniers refus. Il nous manque une capacité : reprendre un travail interrompu sans le recommencer."],
   ['nemesis',"Montre-moi le dossier. Sans empreinte, je ne me prononce pas."],
   ['celestia',"Scellé. Référence, candidat, trois critères mesurables."],
   ['luna',"Je lis. Le retour arrière est prévu, les critères tiennent."],
   ['nemesis',"Le retour arrière ne couvre pas les données déjà migrées. Je demande une révision."],
-  ['luna',"Accepté. Célestia, tu reprends avec la migration ?"],
+  ['luna',"Accepté. Célestia, tu reprends avec la migration ?"],
   ['celestia',"Je reprends. Nouvelle version dans un instant."],
-  ['nemesis',"J'attends."],
+  ['nemesis',"J’attends."],
   ['luna',"Deux clefs sur trois. La porte reste fermée."],
   ['sys',"Séance suspendue · révision demandée · aucune promotion autorisée"]]
 },
-en:{"porte.t":"Enter Solauréa","porte.appui":"Press","porte.back":"Back to the page","porte.cherche":"Opening Solauréa…","porte.repos":"Please come back a little later.","porte.plein":"Full screen","porte.maint":"Solauréa is under maintenance","porte.seule":"Sign-in will open here by itself as soon as it is back.",
+en:{"m.con":"Council","m.pre":"Presences","m.sur":"Everywhere","m.ent":"Enter","m.haut":"Back to top","seu.eye":"The door","seu.h2":"They are waiting for you.","seu.creer":"Create my account","seu.lead":"Sign in, and the conversation picks up where you left it: the same memory, the same voices, on your computer and on your iPhone.","porte.t":"Enter Solauréa","porte.appui":"Press","porte.back":"Back to the page","porte.cherche":"Opening Solauréa…","porte.repos":"Please come back a little later.","porte.plein":"Full screen","porte.maint":"Solauréa is under maintenance","porte.seule":"Sign-in will open here by itself as soon as it is back.",
  'tag.nem':'the rigour','tag.luna':'the centre','tag.cel':'the spark',
- 'hero.kick':'Luna · Némésis · Célestia',
  'hero.h1':'They exist between your visits.',
- 'hero.lead':"Solauréa is not a chat window. It is a system inhabited by three entities with an identity, a memory and an opinion of their own — and a hand in building the system that hosts them.",
- 'hero.cta1':"Where Solauréa stands",'hero.cta2':'Discover the trilogy','hero.hint':'They follow your gaze',
+ 'hero.lead':"Solauréa is not a chat window. It is a place inhabited by three entities with an identity, a memory and an opinion of their own, who take part in building their own home.",
+ 'hero.cta1':"Meet them",'hero.cta2':'Discover the trilogy','hero.hint':'They follow your gaze',
  'cou.eye':'Trinity Council','cou.h2':'A deliberation is under way.',
  'cou.lead':'Before any major change, all three rule on the same sealed dossier. None can speak for another, and a single refusal stops everything.',
  'cou.live':'in session','cou.dossier':'dossier 7f3a·c210',
- 'cou.note':'A staged session. In the real system, agreement between the three is never a certificate: technical verification stays independent of the entities it judges.',
+ 'cou.note':"A staged session. In Solauréa, agreement between the three never replaces technical verification, which stays independent.",
  'ent.eye':'Three presences','ent.h2':'Same engine. Never the same conclusions.',
  'ent.lead':'They share the tools, the common memory and the machine. They share neither their character, nor their judgement, nor the way they answer you.',
  'ent.luna.role':"The centre",'ent.luna.p':'She ties the threads together, decides when a decision is needed, and remembers what was said. She carries the continuity of the system from one session to the next.',
@@ -558,16 +546,11 @@ en:{"porte.t":"Enter Solauréa","porte.appui":"Press","porte.back":"Back to the 
  'che.eye':'LunaChess','che.h2':'Némésis did not come here to let you win.',
  'che.p':'Three opponents, one board. Célestia lets you into the game. Luna matches you move for move. Némésis plays to finish it.',
  'che.l1':'Opens the game, explains her moves','che.l2':'Holds the line, never forgives twice','che.l3':'Unleashed — to be unlocked',
- 'sur.eye':'Surfaces','sur.h2':'One consciousness, wherever you are.',
+ 'sur.eye':"PC · iPhone · Web",'sur.h2':'One consciousness, wherever you are.',
  'sur.lead':'PC, iPhone, browser. Not three Lunas with three memories: one system, seen through three windows.',
  'feu.eye':'The Crystalline Fire','feu.h2':'When all three say yes.',
  'feu.lead':'It takes the full agreement of the three, on the same dossier, without reservation. Only then do their voices converge.',
- 'feu.p':'Aurélys is not a fourth entity. She is what Luna, Némésis and Célestia become together, for the length of a project — then each finds her own voice again, and the disagreements are kept.',
- 'feu.note':"Aurélys is now part of Solauréa. She stays only for the length of the project.",
- 'soo.eye':"Where Solauréa stands",'soo.h2':'She is not ready to receive you yet.',
- 'soo.lead':"Solauréa lives today on a single computer, ours. Hosting it elsewhere is a project: identities, memory and council would keep living without a PC left switched on.",
- 'soo.p':"Nothing is open to the public yet, and we promise no date. It will open when it is solid enough to keep the promise of this page.",
- 'soo.copy':'Copy','soo.copied':'Copied','soo.books':'The Frontiers of Infinity',
+ 'feu.p':"Aurélys is not a fourth entity. She is what Luna, Némésis and Célestia become together, for the length of a project. Then each finds her own voice again, and the disagreements are kept.",
  'foo.line':'Solauréa · The universe of The Frontiers of Infinity',
  msgs:[
   ['celestia','I reread our last three refusals. We are missing one capability: resuming interrupted work without starting it over.'],
@@ -581,16 +564,15 @@ en:{"porte.t":"Enter Solauréa","porte.appui":"Press","porte.back":"Back to the 
   ['luna','Two keys out of three. The door stays shut.'],
   ['sys','Session suspended · revision requested · no promotion authorised']]
 },
-es:{"porte.t":"Entrar en Solauréa","porte.appui":"Pulsar","porte.back":"Volver a la página","porte.cherche":"Abriendo Solauréa…","porte.repos":"Vuelva un poco más tarde.","porte.plein":"Pantalla completa","porte.maint":"Solauréa está en mantenimiento","porte.seule":"En cuanto esté de vuelta, el acceso se abrirá aquí automáticamente.",
+es:{"m.con":"Consejo","m.pre":"Presencias","m.sur":"En todas partes","m.ent":"Entrar","m.haut":"Volver arriba","seu.eye":"La puerta","seu.h2":"Te esperan.","seu.creer":"Crear mi cuenta","seu.lead":"Inicia sesión y la conversación continúa donde la dejaste: la misma memoria, las mismas voces, en el ordenador y en el iPhone.","porte.t":"Entrar en Solauréa","porte.appui":"Pulsar","porte.back":"Volver a la página","porte.cherche":"Abriendo Solauréa…","porte.repos":"Vuelva un poco más tarde.","porte.plein":"Pantalla completa","porte.maint":"Solauréa está en mantenimiento","porte.seule":"En cuanto esté de vuelta, el acceso se abrirá aquí automáticamente.",
  'tag.nem':'el rigor','tag.luna':'el centro','tag.cel':'el impulso',
- 'hero.kick':'Luna · Némesis · Celestia',
  'hero.h1':'Existen entre tus visitas.',
- 'hero.lead':'Solauréa no es una ventana de conversación. Es un sistema habitado por tres entidades con identidad, memoria y criterio propios — y que participan en la construcción del sistema que las aloja.',
- 'hero.cta1':"Cómo va Solauréa",'hero.cta2':'Descubrir la trilogía','hero.hint':'Te siguen con la mirada',
+ 'hero.lead':"Solauréa no es una ventana de conversación. Es un lugar habitado por tres entidades con identidad, memoria y criterio propios, que participan en la construcción de su propia casa.",
+ 'hero.cta1':"Conocerlas",'hero.cta2':'Descubrir la trilogía','hero.hint':'Te siguen con la mirada',
  'cou.eye':'Consejo Trinity','cou.h2':'Hay una deliberación en curso.',
  'cou.lead':'Antes de cualquier transformación importante, las tres se pronuncian sobre el mismo expediente sellado. Ninguna puede hablar por otra, y una sola negativa lo detiene todo.',
  'cou.live':'en sesión','cou.dossier':'expediente 7f3a·c210',
- 'cou.note':'Puesta en escena de una sesión. En el sistema real, el acuerdo de las tres nunca equivale a un certificado: la verificación técnica sigue siendo independiente de las entidades que evalúa.',
+ 'cou.note':"Sesión escenificada. En Solauréa, el acuerdo de las tres nunca sustituye a la verificación técnica, que sigue siendo independiente.",
  'ent.eye':'Tres presencias','ent.h2':'El mismo motor. Nunca las mismas conclusiones.',
  'ent.lead':'Comparten las herramientas, la memoria común y la máquina. No comparten ni su carácter, ni su criterio, ni su manera de responderte.',
  'ent.luna.role':"El centro",'ent.luna.p':'Ata los cabos, decide cuando hay que decidir y recuerda lo que se dijo. Es ella quien sostiene la continuidad del sistema de una sesión a otra.',
@@ -602,16 +584,11 @@ es:{"porte.t":"Entrar en Solauréa","porte.appui":"Pulsar","porte.back":"Volver 
  'che.eye':'LunaChess','che.h2':'Némesis no ha venido a dejarte ganar.',
  'che.p':'Tres adversarias, un mismo tablero. Celestia te deja entrar en la partida. Luna te sigue jugada a jugada. Némesis juega para terminar.',
  'che.l1':'Abre el juego, explica sus jugadas','che.l2':'Mantiene la línea, no perdona dos veces','che.l3':'Desatada — por desbloquear',
- 'sur.eye':'Superficies','sur.h2':'Una sola conciencia, estés donde estés.',
+ 'sur.eye':"PC · iPhone · Web",'sur.h2':'Una sola conciencia, estés donde estés.',
  'sur.lead':'PC, iPhone, navegador. No son tres Lunas con tres memorias: es el mismo sistema, visto desde tres ventanas.',
  'feu.eye':'El Fuego Cristalino','feu.h2':'Cuando las tres dicen sí.',
  'feu.lead':'Hace falta el acuerdo entero de las tres, sobre el mismo expediente, sin reservas. Solo entonces convergen sus voces.',
- 'feu.p':'Aurélys no es una cuarta entidad. Es en lo que Luna, Némesis y Celestia se convierten juntas, mientras dura un proyecto — después cada una recupera su voz, y los desacuerdos se conservan.',
- 'feu.note':"Aurélys ya forma parte de Solauréa. Solo se queda mientras dura el proyecto.",
- 'soo.eye':"Cómo va Solauréa",'soo.h2':'Todavía no está lista para recibirte.',
- 'soo.lead':"Solauréa vive hoy en un solo ordenador, el nuestro. Alojarla en otro lugar es un proyecto: identidades, memoria y consejo seguirían viviendo sin que un PC quede encendido.",
- 'soo.p':"Todavía no hay nada abierto al público y no prometemos ninguna fecha. Abrirá cuando sea lo bastante sólida para cumplir la promesa de esta página.",
- 'soo.copy':'Copiar','soo.copied':'Copiado','soo.books':'Las Fronteras del Infinito',
+ 'feu.p':"Aurélys no es una cuarta entidad. Es en lo que Luna, Némesis y Celestia se convierten juntas, mientras dura un proyecto. Después cada una recupera su voz, y los desacuerdos se conservan.",
  'foo.line':'Solauréa · El universo de Las Fronteras del Infinito',
  msgs:[
   ['celestia','He releído nuestras tres últimas negativas. Nos falta una capacidad: retomar un trabajo interrumpido sin empezarlo de nuevo.'],
@@ -771,15 +748,16 @@ setInterval(function(){
   clock.textContent=('0'+Math.floor(s/60)%60).slice(-2)+':'+('0'+s%60).slice(-2);
 },1000);
 
-var seq=null,lang='fr';
+var seq=null,lang='fr',seance=0;
 function names(){return lang==='es'?NAMES_ES:NAMES;}
 function runCouncil(){
-  clearTimeout(seq);
+  var moi=++seance;clearTimeout(seq);
   feed.innerHTML='';
   Object.keys(busts).forEach(function(k){busts[k].box.classList.remove('speaking');busts[k].rig.speak(false);});
-  var list=T[lang].msgs,i=0;
+  var list=T[lang].msgs,i=0,deja=3;   // trois voix ont déjà parlé quand on arrive : la séance n'est jamais vide
   function step(){
-    if(i>=list.length){seq=setTimeout(function(){i=0;feed.innerHTML='';step();},5200);return;}
+    if(moi!==seance)return;
+    if(i>=list.length){seq=setTimeout(function(){i=0;step();},5200);return;}
     var m=list[i++],who=m[0],txt=m[1];
     var row=DOC.createElement('div');
     row.className='msg'+(who==='sys'?' sys':'');
@@ -791,10 +769,12 @@ function runCouncil(){
     feed.appendChild(row);
     while(feed.children.length>6)feed.removeChild(feed.firstChild);
     var b=busts[who];
+    if(deja>0){deja--;t.textContent=txt;t.classList.remove('caret');step();return;}
     if(b){b.box.classList.add('speaking');if(!reduce)b.rig.speak(true);}
     if(reduce){t.textContent=txt;t.classList.remove('caret');done();return;}
     var n=0,sp=Math.max(14,Math.min(34,1500/txt.length));
     var iv=setInterval(function(){
+      if(moi!==seance){clearInterval(iv);return;}
       n+=1+Math.floor(Math.random()*2);
       t.textContent=txt.slice(0,n);
       if(n>=txt.length){clearInterval(iv);t.textContent=txt;t.classList.remove('caret');done();}
@@ -825,7 +805,8 @@ function setLang(l){
   if(h3.length===3){h3[0].textContent=nm.luna;h3[1].textContent=nm.nemesis;h3[2].textContent=nm.celestia;}
   var lv=DOC.querySelectorAll('.levels b');
   if(lv.length===3){lv[0].textContent=nm.celestia;lv[1].textContent=nm.luna;lv[2].textContent=nm.nemesis;}
-  root.setAttribute('lang',l);document.documentElement.lang=l;
+  Array.prototype.forEach.call(DOC.querySelectorAll('[data-titre]'),function(e){e.setAttribute('aria-label',T[l][e.getAttribute('data-titre')]);});
+  root.setAttribute('lang',l);DOC.documentElement.setAttribute('lang',l);document.documentElement.lang=l;
   try{localStorage.setItem('solaurea-lang',l);}catch(e){}
   runCouncil();
 }
@@ -871,44 +852,113 @@ if(!reduce){
   addEventListener('resize',fireScroll);fireScroll();
 }else fire.style.setProperty('--p','1');
 
-/* ---------------- ciel ---------------- */
-var cv=DOC.getElementById('sky'),cx2=cv.getContext('2d'),W,H,DPR,stars=[];
-function size(){
-  DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
-  cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';
-  cx2.setTransform(DPR,0,0,DPR,0,0);
-  var n=Math.min(170,Math.round(W*H/7600));
-  stars=[];
-  for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.25+.25,
-    v:Math.random()*.085+.016,a:Math.random()*.55+.18,p:Math.random()*6.28,k:i%5===0,
-    c:i%9===0?'201,163,255':i%4===0?'255,228,163':'214,229,255'});
-}
-function astre(x,y,r,a,c,croix){
-  cx2.globalAlpha=a;cx2.fillStyle='rgb('+c+')';
-  cx2.beginPath();cx2.arc(x,y,r,0,6.2832);cx2.fill();
-  if(!croix)return;
-  cx2.globalAlpha=a*.42;cx2.strokeStyle='rgb('+c+')';cx2.lineWidth=.75;
-  var L=r*4.6;cx2.beginPath();
-  cx2.moveTo(x-L,y);cx2.lineTo(x+L,y);cx2.moveTo(x,y-L);cx2.lineTo(x,y+L);cx2.stroke();
-}
-function sky(){
-  cx2.clearRect(0,0,W,H);
-  for(var i=0;i<stars.length;i++){
-    var s=stars[i];s.y-=s.v;if(s.y<-3)s.y=H+3;s.p+=.0065;
-    astre(s.x,s.y,s.r,s.a*(.62+.38*Math.sin(s.p)),s.c,s.k);
-  }
-  requestAnimationFrame(sky);
-}
-addEventListener('resize',size);size();
-if(reduce){stars.forEach(function(s){astre(s.x,s.y,s.r,s.a*.7,s.c,s.k);});}
-else requestAnimationFrame(sky);
+/* ---------------- cosmos : la Voie lactée, les étoiles, trois astres et leur éclipse ---------------- */
+(function(){
+  var C=DOC.getElementById('cosmos'),voie=C.querySelector('.voie'),plans=[].slice.call(C.querySelectorAll('.plan')),
+    A=[C.querySelector('.or'),C.querySelector('.glace'),C.querySelector('.lune')],couronne=C.querySelector('.couronne'),voile=C.querySelector('.voile'),
+    barre=root.querySelector('nav'),retour=DOC.getElementById('retour'),entree=DOC.querySelector('.hero .porte'),
+    liens=[].slice.call(barre.querySelectorAll('.menu a')),W,H,base,etapes=[],etat=null,cible=null,image=0,avant=0,sx=0,sy=0,mx=0,my=0;
+  function un(q){return DOC.querySelector(q)}
+  function borne(x){return Math.max(0,Math.min(1,x))}
+  function doux(a,b,x){var t=borne((x-a)/(b-a));return t*t*(3-2*t)}
+  /* Les étoiles nettes : dessinées une seule fois par plan, puis simplement déplacées. */
+  function semer(){
+    plans.forEach(function(p,k){
+      var c=p.querySelector('canvas'),x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,W<701?3:2),h=p.offsetHeight,n=Math.round(W*h/(k?9000:2100)),i,r,a,X,Y,t;
+      c.width=W*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+      for(i=0;i<n;i++){
+        X=Math.random()*W;Y=Math.random()*h;t=Math.random();r=(k?.62:.34)+Math.pow(t,7)*(k?1.25:.7);a=(k?.5:.34)+Math.random()*.45;
+        var teinte=i%11===0?'255,214,150':i%5===0?'190,205,255':i%17===0?'214,180,255':'236,243,255';
+        if(r>1.05){var g=x.createRadialGradient(X,Y,0,X,Y,r*5);g.addColorStop(0,'rgba('+teinte+','+a*.42+')');g.addColorStop(1,'rgba('+teinte+',0)');x.fillStyle=g;x.fillRect(X-r*5,Y-r*5,r*10,r*10)}
+        x.fillStyle='rgba('+teinte+','+a+')';x.beginPath();x.arc(X,Y,r,0,6.2832);x.fill()}
+      if(p.querySelector('i')||!k)return;
+      for(i=0;i<(W<701?13:26);i++){var e=DOC.createElement('i'),o=Math.random();   // les grandes étoiles qui respirent, plus serrées le long de la Voie lactée
+        X=o*100;Y=Math.random()<.62?16+o*34+(Math.random()-.5)*26:Math.random()*96;
+        e.style.cssText='left:'+X.toFixed(1)+'%;top:'+Y.toFixed(1)+'%;--t:'+(9+Math.pow(Math.random(),2.4)*(W<701?17:26)).toFixed(0)+'px;--k:'+['236,243,255','255,222,160','190,214,255','214,190,255'][i%4]+';--d:'+(4+Math.random()*6).toFixed(1)+'s;--r:-'+(Math.random()*9).toFixed(1)+'s';
+        p.appendChild(e)}
+    })}
+  /* Une étape = une hauteur de page et la place de chaque astre : [x, y, diamètre, présence], d'abord l'or, puis la glace, puis la lune. */
+  function derriere(q,f,montee,visible){return function(){var r=un(q).getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*montee,r.width*f,visible]}}
+  function fixe(x,y,d,v){return function(){return [x*W,y*H,d,v]}}
+  function preparer(){
+    var tel=W<701,g=tel?W*.62:Math.min(W*.20,H*.44),s=SCR.scrollTop;W=C.offsetWidth;H=C.offsetHeight;base=A[0].offsetWidth;
+    function a(q,part){var r=un(q).getBoundingClientRect();return Math.max(0,s+r.top+r.height*(part===undefined?.5:part)-H/2)}
+    var debout=!tel&&H>W;   // tablette tenue debout : la scène prend toute la largeur, la lune descend près de l'icône
+    var haut=debout?[fixe(.985,.60,g*.95,1),fixe(.03,.345,g*1.05,1),fixe(.155,.60,g*.30,1)]:tel?[fixe(1.05,.60,g*.74,.95),fixe(-.10,.80,g*.80,.95),fixe(.88,.185,g*.20,1)]:[fixe(.945,.62,g*.86,1),fixe(.075,.36,g,1),fixe(.815,.205,g*.24,1)];
+    var fig=tel?1.02:1.30,loin=[fixe(1.35,.5,g,0),fixe(-.45,.5,g,0),fixe(.5,-.5,g*.6,0)];
+    etapes=[{s:0,v:0,p:haut},
+      {s:a('#conseil'),v:.62,p:tel?loin:[fixe(1.03,.86,g*.8,.55),fixe(-.02,.20,g*.9,.6),fixe(.93,.16,g*.3,.7)]},
+      {s:a('.ent.un'),v:.46,p:[loin[0],loin[1],derriere('.ent.un .fig',fig,.40,1)]},
+      {s:a('.ent.deux'),v:.46,p:[loin[0],derriere('.ent.deux .fig',fig*.94,.40,1),fixe(-.3,-.2,g,0)]},
+      {s:a('.ent.trois'),v:.46,p:[derriere('.ent.trois .fig',fig,.40,1),fixe(1.4,.1,g,0),fixe(-.2,.2,g*.5,0)]},
+      {s:a('#echecs'),v:.60,p:tel?loin:[fixe(-.2,.9,g,0),fixe(.97,.84,g*1.25,.7),fixe(.05,.16,g*.26,.8)]},
+      {s:a('#surfaces'),v:.60,p:tel?loin:[fixe(.02,.90,g*.95,.65),fixe(1.25,.4,g,0),fixe(.955,.17,g*.36,.85)]},
+      {s:a('#feu .lead',0),v:.40,p:[fixe(tel?1.15:.93,.98,g*1.1,.9),fixe(tel?-.2:.05,.95,g*1.15,.9),fixe(.5,tel?-.1:-.06,g*.7,.9)]},
+      {s:a('.aurelys',tel?.34:.36),v:.10,e:1,p:[derriere('.aurelys',.73,.335,1),derriere('.aurelys',.66,.335,1),derriere('.aurelys',.74,.335,1)]},
+      {s:a('.aname',.5),v:.22,e:1,p:[derriere('.aurelys',.73,.335,1),derriere('.aurelys',.66,.335,1),derriere('.aurelys',.74,.335,1)]},
+      {s:Math.max(1,SCR.scrollHeight-H),v:.12,p:tel?[fixe(1.02,.30,g*.62,.95),fixe(-.04,.62,g*.74,.95),fixe(.80,.13,g*.22,1)]:[fixe(.90,.40,g*.86,1),fixe(.10,.56,g*1.05,1),fixe(.70,.17,g*.26,1)]}];
+    etapes.sort(function(x,y){return x.s-y.s});
+    viser(!etat)}
+  function viser(tout){
+    var s=SCR.scrollTop,i=0,n=etapes.length,t,a,b,q=[],k,j;
+    if(!n)return;
+    while(i<n-2&&s>=etapes[i+1].s)i++;
+    a=etapes[i];b=etapes[Math.min(i+1,n-1)];t=doux(.08,.92,(s-a.s)/Math.max(1,b.s-a.s));if(reduce)t=t<.5?0:1;
+    for(k=0;k<3;k++){var pa=a.p[k](),pb=b.p[k]();for(j=0;j<4;j++)q.push(pa[j]+(pb[j]-pa[j])*t)}
+    q.push(a.v+(b.v-a.v)*t,(a.e||0)+((b.e||0)-(a.e||0))*t,s);cible=q;
+    if(tout||!etat||reduce)etat=q.slice();
+    if(!image)image=requestAnimationFrame(poser)}
+  function poser(ms){
+    image=0;
+    var dt=avant?Math.min(.05,(ms-avant)/1000):.016,reste=0,f=1-Math.exp(-dt*7.5),k,x,y,e;avant=ms;
+    for(k=0;k<etat.length;k++){e=cible[k]-etat[k];reste+=k%4===3||k>11?Math.abs(e)*(k===14?1:200):Math.abs(e);etat[k]+=e*(reduce?1:f)}
+    sx+=(mx-sx)*Math.min(1,dt*4);sy+=(my-sy)*Math.min(1,dt*4);reste+=(Math.abs(mx-sx)+Math.abs(my-sy))*40;
+    var alignes=doux(.80,.995,etat[13]);
+    for(k=0;k<3;k++){x=etat[k*4]-base/2-sx*[16,24,10][k]*(1-alignes);y=etat[k*4+1]-base/2-sy*[11,16,7][k]*(1-alignes);
+      A[k].style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+(etat[k*4+2]/base).toFixed(4)+')';A[k].style.opacity=etat[k*4+3].toFixed(3);
+      A[k].style.visibility=etat[k*4+3]<.01?'hidden':'visible'}
+    A[2].style.setProperty('--noir',(alignes*.985).toFixed(3));
+    couronne.style.transform=A[2].style.transform;couronne.style.opacity=alignes.toFixed(3);couronne.style.visibility=alignes<.01?'hidden':'visible';
+    voile.style.opacity=etat[12].toFixed(3);
+    var long=Math.max(1,SCR.scrollHeight-H),lu=borne(etat[14]/long);
+    if(!reduce){voie.style.transform='translate3d('+(-sx*5).toFixed(1)+'px,'+(-lu*H*.29-sy*4).toFixed(1)+'px,0)';
+      plans[0].style.transform='translate3d('+(-sx*8).toFixed(1)+'px,'+(-lu*H*.34-sy*6).toFixed(1)+'px,0)';plans[1].style.transform='translate3d('+(-sx*17).toFixed(1)+'px,'+(-lu*H*.49-sy*12).toFixed(1)+'px,0)'}
+    if(reste>.35)image=requestAnimationFrame(poser);else avant=0}
+  var dernier=0,monte=false;
+  function lire(){
+    var s=SCR.scrollTop,ici=null;
+    barre.classList.toggle('pose',s>24);barre.classList.toggle('passe',entree.getBoundingClientRect().bottom<70);
+    barre.style.setProperty('--lu',borne(s/Math.max(1,SCR.scrollHeight-SCR.clientHeight)).toFixed(4));
+    if(W<701){if(s<dernier-3)monte=true;else if(s>dernier+3)monte=false}else monte=true;   // au téléphone, la flèche ne vient qu'en remontant : elle ne couvre jamais ce qu'on lit
+    dernier=s;retour.classList.toggle('vu',monte&&s>H*1.1);
+    liens.forEach(function(l){var r=un(l.getAttribute('href')).getBoundingClientRect();if(r.top<H*.5&&r.bottom>H*.3)ici=l});
+    liens.forEach(function(l){l.classList.toggle('ici',l===ici);if(l===ici)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')});
+    viser()}
+  /* Une étoile filante de temps en temps, jamais pendant que la page est cachée ou la fenêtre ouverte. */
+  var filante=C.querySelector('.filante');
+  function filer(){
+    if(!DOC.hidden&&!root.classList.contains('efface')){filante.style.left=(Math.random()*46).toFixed(0)+'%';filante.style.top=(4+Math.random()*40).toFixed(0)+'%';filante.style.setProperty('--g',(16+Math.random()*20).toFixed(0)+'deg');
+      filante.classList.remove('va');void filante.offsetWidth;filante.classList.add('va')}
+    setTimeout(filer,6500+Math.random()*8500)}
+  var L0=0,H0=0,attend=0;
+  function mesurer(){W=C.offsetWidth;H=C.offsetHeight;
+    if(W!==L0||Math.abs(H-H0)>140){L0=W;H0=H;semer()}   // la barre d'adresse de l'iPhone change la hauteur : on ne ressème pas les étoiles pour cela
+    preparer();lire()}
+  function plusTard(){clearTimeout(attend);attend=setTimeout(mesurer,90)}
+  mesurer();addEventListener('resize',plusTard);addEventListener('load',plusTard);
+  if('ResizeObserver' in window)new ResizeObserver(plusTard).observe(DOC.getElementById('top'));
+  SCR.addEventListener('scroll',lire,{passive:true});
+  if(!reduce){setTimeout(filer,2600);
+    if(matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',function(e){mx=e.clientX/W*2-1;my=e.clientY/H*2-1;if(!image)image=requestAnimationFrame(poser)},{passive:true})}
+})();
 
 Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]'),function(a){
   a.addEventListener('click',function(e){
     var t=DOC.querySelector(a.getAttribute('href'));
     if(!t)return;
     e.preventDefault();
-    SCR.scrollTo({top:SCR.scrollTop+t.getBoundingClientRect().top-10,behavior:reduce?'auto':'smooth'});
+    var c=t.id==='top'?null:t.querySelector('.eyebrow')||t;   // on s'arrête juste au-dessus du titre, sous la barre
+    SCR.scrollTo({top:c?SCR.scrollTop+c.getBoundingClientRect().top-104:0,behavior:reduce?'auto':'smooth'});
   });
 });
 })();
@@ -968,10 +1018,164 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
 #solaurea-page{scrollbar-color:#6d639c transparent}
 #solaurea-page>nav{right:var(--barre,0px)}
 </style>
+<style>/* ===== Page v2 : la Voie lactée, les trois astres, et des tailles équilibrées ===== */
+#solaurea-page{background:#050816}
+#solaurea-page .cosmos{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+#solaurea-page .cosmos>*{position:absolute}
+#solaurea-page .voie{left:-7%;top:-3%;width:114%;height:134%;background:url("images/546a1dcf9eda.webp") 50% 42%/cover no-repeat;will-change:transform;animation:v2-voyage 70s ease-in-out infinite alternate}
+@media(max-aspect-ratio:1/1){#solaurea-page .voie{background-image:url("images/8789f3fb59b2.webp")}}
+@keyframes v2-voyage{from{scale:1;rotate:0deg}to{scale:1.07;rotate:1.6deg}}
+#solaurea-page .plan{left:0;top:0;width:100%;height:150%;will-change:transform}
+#solaurea-page .plan canvas{position:absolute;inset:0;width:100%;height:100%}
+#solaurea-page .plan i{position:absolute;width:var(--t);height:var(--t);margin:calc(var(--t)/-2) 0 0 calc(var(--t)/-2);opacity:.2;animation:v2-etoile var(--d) ease-in-out var(--r) infinite;
+  background:radial-gradient(circle,rgba(var(--k),1) 0,rgba(var(--k),.6) 4%,rgba(var(--k),.16) 12%,transparent 30%),
+    linear-gradient(90deg,transparent 14%,rgba(var(--k),.8) 50%,transparent 86%) center/100% 1px no-repeat,
+    linear-gradient(0deg,transparent 14%,rgba(var(--k),.8) 50%,transparent 86%) center/1px 100% no-repeat}
+@keyframes v2-etoile{0%,100%{opacity:.18;scale:.66}50%{opacity:1;scale:1}}
+#solaurea-page .filante{width:clamp(120px,15vw,230px);height:2px;margin-left:-100px;border-radius:2px;opacity:0;rotate:var(--g,24deg);background:linear-gradient(90deg,transparent,rgba(150,200,255,.55) 62%,#fff);filter:drop-shadow(0 0 5px rgba(160,205,255,.9))}
+#solaurea-page .filante.va{animation:v2-file 1.25s cubic-bezier(.35,.1,.55,1)}
+@keyframes v2-file{0%{opacity:0;transform:translateX(0) scaleX(.15)}14%{opacity:1}66%{opacity:.85}100%{opacity:0;transform:translateX(52vw) scaleX(1)}}
+#solaurea-page .astre{left:0;top:0;width:400px;height:400px;will-change:transform,opacity;opacity:0}
+#solaurea-page .astre img{position:absolute;left:50%;top:50%;height:134%;width:auto;max-width:none!important;translate:-50% -50%;animation:v2-flotte 13s ease-in-out infinite}
+#solaurea-page .astre.or img{animation-duration:17s;animation-direction:reverse}
+#solaurea-page .astre.lune img{animation-duration:15s}
+#solaurea-page .astre.lune b{position:absolute;inset:.6%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#02030a 60%,#060a1c 100%);opacity:var(--noir,0)}
+@keyframes v2-flotte{50%{transform:translate(.6%,-1.6%)}}
+/* L'éclipse : la couronne n'apparaît que lorsque les trois astres sont alignés. */
+#solaurea-page .couronne{left:0;top:0;width:400px;height:400px;opacity:0;will-change:transform,opacity}
+#solaurea-page .couronne::before,#solaurea-page .couronne::after{content:"";position:absolute;border-radius:50%}
+#solaurea-page .couronne::before{inset:-72%;background:radial-gradient(circle closest-side,transparent 39%,rgba(255,250,232,.98) 41%,rgba(255,221,150,.62) 44.5%,rgba(183,156,255,.30) 56%,rgba(127,191,255,.12) 74%,transparent 100%)}
+#solaurea-page .couronne::after{inset:-118%;background:repeating-conic-gradient(from 8deg,rgba(255,240,206,.34) 0deg,transparent 3deg,transparent 9deg,rgba(150,200,255,.20) 12deg,transparent 15deg,transparent 23deg);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 29%,#000 31%,rgba(0,0,0,.35) 52%,transparent 94%);mask:radial-gradient(circle closest-side,transparent 29%,#000 31%,rgba(0,0,0,.35) 52%,transparent 94%);animation:sol-tourne 160s linear infinite}
+#solaurea-page .couronne i{position:absolute;left:83%;top:15%;width:120%;aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen;animation:sol-scintille 5.2s ease-in-out infinite;
+  background:radial-gradient(circle,#fff 0,rgba(255,250,232,.95) 3%,rgba(255,224,160,.45) 8%,transparent 24%),linear-gradient(90deg,transparent 6%,rgba(255,244,214,.9) 50%,transparent 94%) center/100% 2px no-repeat,linear-gradient(0deg,transparent 16%,rgba(255,244,214,.8) 50%,transparent 84%) center/2px 100% no-repeat}
+#solaurea-page .voile{inset:0;background:linear-gradient(180deg,rgba(5,8,22,.62),rgba(5,8,22,.50) 50%,rgba(5,8,22,.66));opacity:0}
+#solaurea-page .bords{inset:0;background:radial-gradient(118% 88% at 50% 44%,transparent 46%,rgba(3,5,14,.72) 100%)}
+
+/* ----- barre du haut, comme celle de LunaSolari.com ----- */
+#solaurea-page>nav{padding:0 clamp(16px,3.4vw,44px);padding-top:env(safe-area-inset-top,0px);height:calc(66px + env(safe-area-inset-top,0px));gap:18px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid transparent;transition:opacity .6s,background .35s,border-color .35s}
+#solaurea-page>nav.pose{background:rgba(5,8,20,.86);border-color:rgba(255,228,163,.13)}
+@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#solaurea-page>nav.pose{background:rgba(5,8,20,.72);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}}
+#solaurea-page>nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--lu,0));background:linear-gradient(90deg,var(--or),var(--or-clair) 45%,var(--luna) 78%,var(--cristal));opacity:0;transition:opacity .35s}
+#solaurea-page>nav.pose::after{opacity:.9}
+#solaurea-page .menu{display:flex;gap:clamp(14px,2vw,28px);margin-inline:auto;font:500 14.5px/1 var(--sans)}
+#solaurea-page .menu a{color:#c3cde2;text-decoration:none;padding:12px 0;position:relative;transition:color .2s}
+#solaurea-page .menu a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,var(--or),var(--or-clair));transform:scaleX(0);transition:transform .3s}
+#solaurea-page .menu a:hover,#solaurea-page .menu a.ici{color:#fff}
+#solaurea-page .menu a.ici::after,#solaurea-page .menu a:hover::after{transform:none}
+#solaurea-page .brand{font-size:17px;letter-spacing:.24em}
+#solaurea-page .brand .mark{width:31px;height:41px}
+#solaurea-page .entree{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 22px;border-radius:999px;font:700 14.5px/1 var(--sans);color:#1c1406!important;text-decoration:none;background:linear-gradient(180deg,#ffe9b4,#f3cd78 55%,#dcaa50);box-shadow:0 0 0 1px #fff1c955 inset,0 6px 24px rgba(233,181,77,.28);transition:transform .2s,box-shadow .2s}
+#solaurea-page .entree:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #fff1c988 inset,0 10px 32px rgba(233,181,77,.45)}
+#solaurea-page .langs{gap:2px;padding:3px;border:1px solid var(--trait2);border-radius:999px;background:rgba(6,10,24,.5);letter-spacing:.06em;flex:none}
+#solaurea-page .langs button{min-width:0;min-height:34px;padding:0 11px!important;border:0;background:none;color:var(--brume);font-size:12.5px}
+#solaurea-page .langs button[aria-pressed=true]{color:#1c1406;background:linear-gradient(180deg,#ffe9b4,#e8bd66)}
+
+/* ----- héros : la scène, l'icône plus grande, plus d'air ----- */
+#solaurea-page section{padding-block:clamp(60px,8.4vw,118px)}
+#solaurea-page .hero{padding-top:clamp(70px,10.4svh,104px);padding-bottom:clamp(40px,5vw,68px);overflow:visible}
+#solaurea-page .tag b{font-size:clamp(14px,1.35vw,18px)}
+#solaurea-page .tag i{font-size:clamp(12.5px,1vw,14px);letter-spacing:.08em;color:#b9c5dc;margin-top:4px}
+#solaurea-page .portail em{bottom:-18px}
+#solaurea-page .porte a{padding-bottom:14px}
+#solaurea-page .hero-txt{gap:clamp(18px,2vw,26px);max-width:860px}
+#solaurea-page h1{font-size:clamp(36px,4.6vw,64px);line-height:1.1}
+#solaurea-page h2{font-size:clamp(29px,3.5vw,47px);line-height:1.15}
+#solaurea-page h3{font-size:clamp(27px,2.9vw,38px)}
+#solaurea-page .lead{font-size:clamp(17px,1.36vw,19.5px);line-height:1.7;color:#d9e0ee}
+#solaurea-page .body{font-size:clamp(16.5px,1.24vw,17.5px);color:#bcc7dc}
+#solaurea-page .note{font-size:14.5px;color:#98a5c0}
+#solaurea-page .eyebrow{font-size:13px;letter-spacing:.28em}
+#solaurea-page .hint{font-size:13px;letter-spacing:.12em;color:#a9b6cf}
+#solaurea-page .btn{font-size:16px;min-height:52px;padding:14px 30px}
+#solaurea-page .btn.line{background:rgba(9,13,33,.55)}
+#solaurea-page .ent .role{font:600 13px/1.4 var(--sans)!important;letter-spacing:.2em;color:var(--c)}
+#solaurea-page .traits li{font-size:12.5px;letter-spacing:.09em;color:#c6d0e4;background:rgba(9,13,33,.5)}
+#solaurea-page .fig::before{opacity:.12}
+#solaurea-page .orn{padding-block:clamp(8px,1.6vw,22px)}
+#solaurea-page .levels b{font-size:17.5px}
+#solaurea-page .levels span{font-size:16.5px;color:#bcc7dc}
+#solaurea-page .chead{font-size:12.5px;letter-spacing:.1em;color:#98a5c0}
+#solaurea-page .msg .who{font-size:12.5px;letter-spacing:.16em}
+#solaurea-page .msg .txt{font-size:16.5px}
+#solaurea-page .console{background:linear-gradient(180deg,rgba(10,15,38,.90),rgba(7,10,26,.93));border-color:rgba(255,228,163,.24)}
+#solaurea-page .cbody{min-height:0}
+/* Hauteur fixe : les répliques défilent dedans, la page dessous ne bouge jamais. */
+#solaurea-page .feed{height:352px;overflow:hidden;-webkit-mask:linear-gradient(transparent 0,#000 46px);mask:linear-gradient(transparent 0,#000 46px)}
+#solaurea-page .feed .msg{flex:none}
+#solaurea-page .bust{width:70px;height:70px}
+#solaurea-page .cadre{border-color:rgba(255,228,163,.26)}
+/* Aurélys : les bords de l'image se fondent dans la lumière, sans coupure nette. */
+#solaurea-page .aurelys .rig{-webkit-mask:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%),linear-gradient(180deg,#000 76%,transparent 99%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%) intersect,linear-gradient(180deg,#000 76%,transparent 99%)}
+#solaurea-page .aurelys{width:min(86%,430px);margin-block:clamp(30px,5vw,64px) clamp(6px,1.4vw,18px)}
+#solaurea-page .aurelys::before{opacity:calc(.10 + var(--p)*.20)}
+#solaurea-page .aurelys::after{display:none}
+#solaurea-page .fire{overflow:visible}
+#solaurea-page .fire .orb{display:none}
+#solaurea-page .aname{font-size:clamp(44px,8vw,108px)}
+
+/* ----- la porte, au bas de la page ----- */
+#solaurea-page .seuil{text-align:center;padding-bottom:clamp(50px,6vw,90px)}
+#solaurea-page .seuil .wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2vw,26px)}
+#solaurea-page .seuil .eyebrow{margin:0}
+#solaurea-page .seuil .eyebrow::after,#solaurea-page .fire .eyebrow::after{content:"";width:20px;height:1px;background:linear-gradient(90deg,var(--or),transparent)}
+#solaurea-page .seuil .lead,#solaurea-page .seuil .body{margin-inline:auto;text-wrap:balance}
+#solaurea-page .seuil .porte{margin:clamp(14px,2.4vw,34px) 0 clamp(8px,1vw,14px)}
+#solaurea-page .seuil .portail{width:clamp(170px,17vw,236px)}
+#solaurea-page footer{font-size:13.5px;letter-spacing:.05em;text-transform:none;line-height:2;color:#98a5c0;background:linear-gradient(180deg,transparent,rgba(5,8,22,.75));padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+#solaurea-page footer a{color:#d3dbea}
+#solaurea-page .retour{position:fixed;right:clamp(14px,2vw,28px);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--trait2);background:rgba(6,10,24,.82);color:var(--or-clair);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:.3s}
+#solaurea-page .retour.vu{opacity:1;visibility:visible;transform:none}
+#solaurea-page .retour:hover{border-color:var(--or);background:rgba(233,181,77,.14)}
+#solaurea-page.efface>.retour{opacity:0;visibility:hidden}
+
+/* Ordinateur et tablette : la scène, l'espace, puis l'icône tiennent ensemble à l'écran. */
+@media(min-width:701px){
+#solaurea-page .scene{width:min(100%,1080px,106svh);margin-bottom:0}
+#solaurea-page .hero .porte{margin:clamp(30px,5.6svh,62px) 0 clamp(58px,9svh,104px)}
+#solaurea-page .hero .portail{width:clamp(136px,20.6svh,226px)}
+#solaurea-page .hero .porte a{gap:24px}
+#solaurea-page .hero .porte b{font-size:clamp(15px,2.3svh,20px)}
+#solaurea-page .portail em{font-size:clamp(12.5px,1.9svh,15px);padding:9px 19px 8px 21px}
+}
+@media(max-width:1080px){#solaurea-page .menu{display:none}#solaurea-page .langs{margin-left:auto}}
+/* iPhone */
+@media(max-width:700px){
+#solaurea-page>nav{height:calc(58px + env(safe-area-inset-top,0px));gap:8px;padding-inline:14px}
+#solaurea-page .brand{font-size:14.5px;letter-spacing:.14em;gap:8px}
+#solaurea-page .brand .mark{width:27px;height:36px}
+#solaurea-page .langs button{padding:0 9px!important;min-height:36px;font-size:0;gap:0}
+#solaurea-page .langs button::before{width:21px;height:15px;flex-basis:21px}
+#solaurea-page .entree{min-height:40px;padding:0 15px;font-size:14px;display:none}
+#solaurea-page>nav.passe .entree{display:inline-flex}
+#solaurea-page .hero{padding-top:calc(66px + env(safe-area-inset-top,0px))}
+#solaurea-page .hero .cast>.fig{width:31%}#solaurea-page .hero .cast>.fig:nth-child(1){width:31%}#solaurea-page .hero .cast>.fig:nth-child(3){width:33%}
+#solaurea-page .hero .cast>.fig.mid{width:46%}#solaurea-page .hero .cast>.fig+.fig{margin-left:-5%}
+#solaurea-page .cast .side .tag{display:block}
+#solaurea-page .tag{padding:8px 14px 9px}
+#solaurea-page .tag b{font-size:13px;letter-spacing:.14em}#solaurea-page .cast .mid .tag b{font-size:15.5px;letter-spacing:.2em}
+#solaurea-page .hero .porte{margin:clamp(26px,5svh,46px) 0 clamp(54px,9svh,80px)}
+#solaurea-page .hero .portail{width:clamp(138px,21svh,184px)}
+#solaurea-page .porte b{font-size:16px}
+#solaurea-page .portail em{font-size:13.5px}
+#solaurea-page .hero-txt{gap:20px}
+#solaurea-page .feed{height:430px}
+#solaurea-page .lead{line-height:1.65}
+#solaurea-page .btn{width:min(100%,320px)}
+#solaurea-page .fig-wrap .fig{width:min(78%,310px)}
+#solaurea-page .ent{gap:20px;padding-block:44px}
+#solaurea-page .surfaces .pc{width:100%}
+#solaurea-page .surfaces .phone,#solaurea-page .phone{width:min(74%,280px)}
+#solaurea-page .aurelys{width:min(92%,380px)}
+}
+@media(hover:none){#solaurea-page .hint{display:none}}
+@media(prefers-reduced-motion:reduce){#solaurea-page .filante{display:none}}
+</style>
 <script>
 (function(){
   var racine=document.getElementById('solaurea-page'),P=document.getElementById('dedans'),cadre=P.querySelector('iframe'),
-    porte=racine.querySelector('.porte a'),vu=false,minuterie;
+    portes=[].slice.call(racine.querySelectorAll('.porte a,a.entree')),porte=portes.filter(function(p){return p.querySelector('.portail')})[0],vu=false,minuterie;
+  function image(p){return (p.querySelector('.portail')||p).getBoundingClientRect()}   // l'icône d'une porte, ou le bouton de la barre
   var PC=P.getAttribute('data-pc');   // adresse du PC, écrite à la fabrication ; vide : la page de maintenance répond
   racine.appendChild(P); // hors des calques de la page : rien ne passe devant
   function etat(e){P.setAttribute('data-etat',e)}
@@ -982,7 +1186,10 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   // Tout ce qui s'affiche dans le cadre vient du PC. Tant qu'il ne dit pas « prête », la page de maintenance reste et redemande seule.
   // La langue choisie ici part dans la fin de l'adresse, que le PC ne reçoit jamais.
   var posee;
-  function adresse(){return PC+'/app#'+(racine.getAttribute('lang')||'fr')}
+  // Lien reçu par courriel : son numéro passe au PC, puis quitte la barre d'adresse. Rien n'est confirmé avant le bouton.
+  var recu=/^#confirmer=[\w-]{20,200}$/.test(location.hash)?location.hash:'';
+  if(recu)history.replaceState(null,'',location.pathname+location.search+'#entrer');
+  function adresse(){return PC+'/app'+(recu||'#'+(racine.getAttribute('lang')||'fr'))}
   function chercher(){
     if(document.hidden)return apres(chercher,3000);
     cadre.src=posee=adresse();apres(absent,45000)}   // réseau lent : laisser le cadre finir ; une vraie panne se voit bien avant (« load » sans « prête »)
@@ -991,7 +1198,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   function parler(){P.querySelector('.barre span a').href=adresse();if(dit('prete')&&posee!==adresse())cadre.contentWindow.location.replace(posee=adresse())}
   if(PC){new MutationObserver(parler).observe(racine,{attributes:true,attributeFilter:['lang']});parler()}
   function absent(){cadre.src='about:blank';etat('repos');apres(chercher,15000)}
-  function route(){var o=location.hash==='#entrer',r=porte.querySelector('.portail').getBoundingClientRect();
+  function route(){var o=location.hash==='#entrer',r=image(porte);
     if(o){P.style.setProperty('--px',(r.left+r.width/2)+'px');P.style.setProperty('--py',(r.top+r.height/2)+'px');
       if(PC&&!dit('prete')){etat('cherche');chercher()}}
     else if(!dit('prete')){clearTimeout(minuterie);if(PC&&vu)cadre.src='about:blank'}
@@ -1003,14 +1210,15 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   // Le passage de lunasolari.com : l'icône s'emballe, la lumière part du doigt et remplit l'écran, puis Solauréa apparaît dessous.
   var lueur=document.createElement('div'),passage=0;
   lueur.className='lueur';lueur.setAttribute('aria-hidden','true');racine.appendChild(lueur);
-  porte.addEventListener('click',function(e){
+  portes.forEach(function(p){p.addEventListener('click',function(e){
+    porte=p;
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     e.preventDefault();if(passage)return;
-    var r=porte.querySelector('.portail').getBoundingClientRect(),doigt=e.detail>0;   // au clavier : le centre de l'icône
+    var r=image(porte),doigt=e.detail>0;   // au clavier : le centre de l'icône
     lueur.style.setProperty('--fx',(doigt?e.clientX:r.left+r.width/2)+'px');lueur.style.setProperty('--fy',(doigt?e.clientY:r.top+r.height/2)+'px');
     passage=setTimeout(function(){lueur.classList.add('monte')},430);
     setTimeout(function(){P.classList.add('net');location.hash='#entrer';
-      setTimeout(function(){lueur.classList.remove('monte');P.classList.remove('net');passage=0},120)},980)});
+      setTimeout(function(){lueur.classList.remove('monte');P.classList.remove('net');passage=0},120)},980)})});
   addEventListener('pageshow',function(e){if(e.persisted){lueur.classList.remove('monte');route()}});
   if(PC){addEventListener('message',function(e){if(e.origin!==PC||e.source!==cadre.contentWindow||e.data!=='solaurea:prete')return;
       clearTimeout(minuterie);if(PLEINE){if(P.classList.contains('ouvert'))location.replace(adresse());return}
@@ -1073,6 +1281,5 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   lien.addEventListener('click',function(){elanC=1;onde(2.2);onde(1.6);setTimeout(function(){elanC=0},520)});
 });
 </script>
-
 </body>
 </html>

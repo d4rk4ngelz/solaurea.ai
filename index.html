@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yzPDssQjCa3YpAcVF9DyYfU8cMEE0pBdwHTwsOb1Fpg=' 'sha256-1Me30SaNpBsu6SpVuK9kLlcPBpP7nh4NdF1F9McaU24='; frame-src https://solaurea.taila57a25.ts.net:8443; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yzPDssQjCa3YpAcVF9DyYfU8cMEE0pBdwHTwsOb1Fpg=' 'sha256-uInlpt2UZVLn6jCOPB7eR19Ba66RZu4U0XYxtooVpf4='; frame-src https://solaurea.taila57a25.ts.net:8443; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solauréa · Luna, Némésis et Célestia</title>
 <meta name="description" content="Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis.">
@@ -1240,8 +1240,14 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   if(PC){addEventListener('message',function(e){if(e.origin!==PC||e.source!==cadre.contentWindow||e.data!=='solaurea:prete')return;
       clearTimeout(minuterie);if(PLEINE){if(P.classList.contains('ouvert'))location.replace(adresse());return}
       etat('prete');parler();if(P.classList.contains('ouvert'))cadre.focus()});
-    // Page chargée sans le mot « prête » : c'est une panne, inutile d'attendre douze secondes.
-    cadre.addEventListener('load',function(){if(!dit('prete')&&P.classList.contains('ouvert')&&cadre.src!=='about:blank')apres(absent,3000)})}
+    // Page chargée sans le mot « prête » : c'est une panne, inutile d'attendre douze secondes. Sur un appareil du réseau privé de Solaurea (son PC),
+    // Edge et Chrome demandent une permission pour un cadre, jamais pour une page entière : refusée, Solauréa s'ouvre en pleine page.
+    cadre.addEventListener('load',function(){
+      function attend(){return !dit('prete')&&P.classList.contains('ouvert')&&cadre.src!=='about:blank'}
+      if(!attend())return;
+      apres(absent,3000);
+      if(navigator.permissions)['local-network','local-network-access'].forEach(function(n){   // selon la version du navigateur
+        navigator.permissions.query({name:n}).then(function(p){if(p.state==='denied'&&attend())location.replace(adresse())},function(){})})})}
   // Le contour du bouton choisi ne sert qu'au clavier : jamais au doigt ni à la souris.
   addEventListener('pointerdown',function(){racine.classList.remove('clavier')},true);
   addEventListener('keydown',function(e){racine.classList.add('clavier');if(e.key==='Escape'&&P.classList.contains('ouvert'))sortir()},true);

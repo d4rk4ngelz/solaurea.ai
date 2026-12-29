@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MDfHMKyI/RRLLO0tVWiKYZmLmPGaG/TNGQhGAKMCuG8=' 'sha256-1vXIsOA3j2nuCid/2RQA+n1M7nf/WBtjcO/rf8pC0UM='; frame-src https://solaurea.taila57a25.ts.net:8443; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MDfHMKyI/RRLLO0tVWiKYZmLmPGaG/TNGQhGAKMCuG8=' 'sha256-OWLNz/4thyypsSjdwI97QeqIFkFoUNrQDntkJglOZSE='; frame-src https://solaurea.taila57a25.ts.net:8443; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solauréa · Luna, Némésis et Célestia</title>
 <meta name="description" content="Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis.">
@@ -985,7 +985,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   function adresse(){return PC+'/app#'+(racine.getAttribute('lang')||'fr')}
   function chercher(){
     if(document.hidden)return apres(chercher,3000);
-    cadre.src=posee=adresse();apres(absent,12000)}
+    cadre.src=posee=adresse();apres(absent,45000)}   // réseau lent : laisser le cadre finir ; une vraie panne se voit bien avant (« load » sans « prête »)
   // Une fin d'adresse seule ne recharge pas le cadre : la personne reste connectée.
   // Le lien « Plein écran » suit la même langue.
   function parler(){P.querySelector('.barre span a').href=adresse();if(dit('prete')&&posee!==adresse())cadre.contentWindow.location.replace(posee=adresse())}

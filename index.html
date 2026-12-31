@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yzPDssQjCa3YpAcVF9DyYfU8cMEE0pBdwHTwsOb1Fpg=' 'sha256-uInlpt2UZVLn6jCOPB7eR19Ba66RZu4U0XYxtooVpf4='; frame-src https://solaurea-web.taila57a25.ts.net; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yzPDssQjCa3YpAcVF9DyYfU8cMEE0pBdwHTwsOb1Fpg=' 'sha256-zFVItmooYTSxs2Sz4PDSiFYb17iuhtP919izfplFZDQ='; frame-src https://solaurea-web.taila57a25.ts.net; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solauréa · Luna, Némésis et Célestia</title>
 <meta name="description" content="Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis.">
@@ -473,7 +473,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:cent
   </div>
 </section>
 
-<footer><div class="wrap"><span data-i="foo.line">Solauréa · L’univers des Frontières de l’Infini</span> · <a href="https://lunasolari.com/" data-trilogie>lunasolari.com</a> · <a href="mailto:contact@solaurea.ai">contact@solaurea.ai</a></div></footer><div class="dedans" id="dedans" role="dialog" aria-modal="true" aria-label="Solauréa" data-pc="https://solaurea-web.taila57a25.ts.net" data-etat="repos"><div class="barre"><a href="#top" data-i="porte.back">Retour à la page</a><div class="langs" role="group" aria-label="Langue / Language / Idioma"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div><span><a href="https://solaurea-web.taila57a25.ts.net/app" target="_blank" rel="noopener" data-i="porte.plein">Plein écran</a></span></div><div class="attente" role="status"><span class="portail"><canvas aria-hidden="true"></canvas><span class="coeur" aria-hidden="true"><span class="rayons"></span><span class="aura"></span><span class="anneau bleu"></span><span class="anneau or"></span><span class="sceau"></span><span class="eclat"></span><span class="allumage"></span></span></span><p data-i="porte.cherche" class="c">Ouverture de Solauréa…</p><h2 data-i="porte.maint" class="r">Solauréa est en maintenance</h2><p data-i="porte.repos" class="r">Revenez un peu plus tard.</p><p data-i="porte.seule" class="r">Dès son retour, la connexion s’ouvrira ici toute seule.</p></div><iframe title="Solauréa" allow="microphone; autoplay; clipboard-write; publickey-credentials-get" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></div>
+<footer><div class="wrap"><span data-i="foo.line">Solauréa · L’univers des Frontières de l’Infini</span> · <a href="https://lunasolari.com/" data-trilogie>lunasolari.com</a> · <a href="mailto:contact@solaurea.ai">contact@solaurea.ai</a></div></footer><div class="dedans" id="dedans" role="dialog" aria-modal="true" aria-label="Solauréa" data-pc="https://solaurea-web.taila57a25.ts.net" data-etat="repos"><div class="barre"><a href="#top" data-i="porte.back">Retour à la page</a><div class="langs" role="group" aria-label="Langue / Language / Idioma"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div><span><a href="https://solaurea-web.taila57a25.ts.net/app" target="_blank" rel="noopener" data-i="porte.plein">Plein écran</a></span></div><div class="attente" role="status"><span class="portail"><canvas aria-hidden="true"></canvas><span class="coeur" aria-hidden="true"><span class="rayons"></span><span class="aura"></span><span class="anneau bleu"></span><span class="anneau or"></span><span class="sceau"></span><span class="eclat"></span><span class="allumage"></span></span></span><p data-i="porte.cherche" class="c">Ouverture de Solauréa…</p><h2 data-i="porte.maint" class="r">Solauréa est en maintenance</h2><p data-i="porte.repos" class="r">Revenez un peu plus tard.</p><p data-i="porte.seule" class="r">Dès son retour, la connexion s’ouvrira ici toute seule.</p></div><iframe title="Solauréa" allow="microphone; autoplay; clipboard-write; web-share; publickey-credentials-get" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></div>
 </div>
 </div>
 <a class="retour" id="retour" href="#top" data-titre="m.haut" aria-label="Haut de la page"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14.5V3.5M4 8.5l5-5 5 5"/></svg></a>
@@ -1213,7 +1213,7 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   function adresse(){return PC+'/app'+(recu||'#'+(racine.getAttribute('lang')||'fr'))}
   function chercher(){
     if(document.hidden)return apres(chercher,3000);
-    cadre.src=posee=adresse();apres(absent,45000)}   // réseau lent : laisser le cadre finir ; une vraie panne se voit bien avant (« load » sans « prête »)
+    clearTimeout(minuterie);cadre.src=posee=adresse()}   // réseau lent : laisser le cadre finir ; une vraie panne se voit au « load » sans « prête »
   // Une fin d'adresse seule ne recharge pas le cadre : la personne reste connectée.
   // Le lien « Plein écran » suit la même langue.
   function parler(){P.querySelector('.barre span a').href=adresse();if(dit('prete')&&posee!==adresse())cadre.contentWindow.location.replace(posee=adresse())}
@@ -1243,13 +1243,14 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   addEventListener('pageshow',function(e){if(e.persisted){lueur.classList.remove('monte');route()}});
   if(PC){addEventListener('message',function(e){if(e.origin!==PC||e.source!==cadre.contentWindow||e.data!=='solaurea:prete')return;
       clearTimeout(minuterie);if(PLEINE){if(P.classList.contains('ouvert'))location.replace(adresse());return}
+      if(recu){recu='';posee=adresse()}   // lien remis au PC : ni « Plein écran » ni un changement de langue ne le redonnent
       etat('prete');parler();if(P.classList.contains('ouvert'))cadre.focus()});
-    // Page chargée sans le mot « prête » : c'est une panne, inutile d'attendre douze secondes. Sur un appareil du réseau privé de Solaurea (son PC),
+    // Page chargée sans le mot « prête » huit secondes plus tard, même sur un réseau lent : c'est une panne. Sur un appareil du réseau privé de Solaurea (son PC),
     // Edge et Chrome demandent une permission pour un cadre, jamais pour une page entière : refusée, Solauréa s'ouvre en pleine page.
     cadre.addEventListener('load',function(){
       function attend(){return !dit('prete')&&P.classList.contains('ouvert')&&cadre.src!=='about:blank'}
       if(!attend())return;
-      apres(absent,3000);
+      apres(absent,8000);
       if(navigator.permissions)['local-network','local-network-access'].forEach(function(n){   // selon la version du navigateur
         navigator.permissions.query({name:n}).then(function(p){if(p.state==='denied'&&attend())location.replace(adresse())},function(){})})})}
   // Le contour du bouton choisi ne sert qu'au clavier : jamais au doigt ni à la souris.

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yzPDssQjCa3YpAcVF9DyYfU8cMEE0pBdwHTwsOb1Fpg=' 'sha256-zFVItmooYTSxs2Sz4PDSiFYb17iuhtP919izfplFZDQ='; frame-src https://solaurea-web.taila57a25.ts.net; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yzPDssQjCa3YpAcVF9DyYfU8cMEE0pBdwHTwsOb1Fpg=' 'sha256-Ftx2D4IjCbF7qvHCRHCHSNr4MpJpiSRlwjVa+VjMQLQ='; frame-src https://solaurea-web.taila57a25.ts.net; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solauréa · Luna, Némésis et Célestia</title>
 <meta name="description" content="Solauréa n'est pas une fenêtre de conversation. C'est un système habité par trois entités qui ont une identité, une mémoire et un avis.">
@@ -1206,14 +1206,15 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
   function apres(f,ms){clearTimeout(minuterie);minuterie=setTimeout(f,ms)}
   // Tout ce qui s'affiche dans le cadre vient du PC. Tant qu'il ne dit pas « prête », la page de maintenance reste et redemande seule.
   // La langue choisie ici part dans la fin de l'adresse, que le PC ne reçoit jamais.
-  var posee;
+  var posee,confirmee=false;
+  function demanderPresence(){cadre.contentWindow.postMessage('solaurea:presence',PC)}
   // Lien reçu par courriel : son numéro passe au PC, puis quitte la barre d'adresse. Rien n'est confirmé avant le bouton.
   var recu=/^#confirmer=[\w-]{20,200}$/.test(location.hash)?location.hash:'';
   if(recu)history.replaceState(null,'',location.pathname+location.search+'#entrer');
   function adresse(){return PC+'/app'+(recu||'#'+(racine.getAttribute('lang')||'fr'))}
   function chercher(){
     if(document.hidden)return apres(chercher,3000);
-    clearTimeout(minuterie);cadre.src=posee=adresse()}   // réseau lent : laisser le cadre finir ; une vraie panne se voit au « load » sans « prête »
+    clearTimeout(minuterie);confirmee=false;cadre.src=posee=adresse()}   // réseau lent : laisser le cadre finir ; une vraie panne se voit au « load » sans « prête »
   // Une fin d'adresse seule ne recharge pas le cadre : la personne reste connectée.
   // Le lien « Plein écran » suit la même langue.
   function parler(){P.querySelector('.barre span a').href=adresse();if(dit('prete')&&posee!==adresse())cadre.contentWindow.location.replace(posee=adresse())}
@@ -1241,13 +1242,23 @@ Array.prototype.forEach.call(DOC.querySelectorAll('#solaurea-page a[href^="#"]')
     setTimeout(function(){P.classList.add('net');location.hash='#entrer';
       setTimeout(function(){lueur.classList.remove('monte');P.classList.remove('net');passage=0},120)},980)})});
   addEventListener('pageshow',function(e){if(e.persisted){lueur.classList.remove('monte');route()}});
-  if(PC){addEventListener('message',function(e){if(e.origin!==PC||e.source!==cadre.contentWindow||e.data!=='solaurea:prete')return;
+  if(PC){addEventListener('message',function(e){if(e.origin!==PC||e.source!==cadre.contentWindow)return;
+    if(e.data==='solaurea:presente'&&dit('prete')){confirmee=true;clearTimeout(minuterie);return}
+    if(e.data!=='solaurea:prete')return;
       clearTimeout(minuterie);if(PLEINE){if(P.classList.contains('ouvert'))location.replace(adresse());return}
       if(recu){recu='';posee=adresse()}   // lien remis au PC : ni « Plein écran » ni un changement de langue ne le redonnent
-      etat('prete');parler();if(P.classList.contains('ouvert'))cadre.focus()});
+      etat('prete');demanderPresence();parler();if(P.classList.contains('ouvert'))cadre.focus()});
     // Page chargée sans le mot « prête » huit secondes plus tard, même sur un réseau lent : c'est une panne. Sur un appareil du réseau privé de Solaurea (son PC),
     // Edge et Chrome demandent une permission pour un cadre, jamais pour une page entière : refusée, Solauréa s'ouvre en pleine page.
     cadre.addEventListener('load',function(){
+      // Après un rechargement, la nouvelle page doit répondre elle-même.
+      // Les anciens portails ignorent la question sans perdre leur session.
+      if(dit('prete')&&cadre.src!=='about:blank'){
+        if(confirmee)apres(function(){
+          if(P.classList.contains('ouvert'))absent();else etat('repos')
+        },8000);
+        demanderPresence();return
+      }
       function attend(){return !dit('prete')&&P.classList.contains('ouvert')&&cadre.src!=='about:blank'}
       if(!attend())return;
       apres(absent,8000);
